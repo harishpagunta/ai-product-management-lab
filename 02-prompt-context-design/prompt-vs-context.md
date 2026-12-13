@@ -2,11 +2,11 @@
 
 > Most "the AI isn't working" bug reports are a prompt-or-context diagnosis problem, not a model-quality problem — and running that diagnosis is a skill a PM can own, not one that has to go back to engineering first.
 
-*Scenario: Northbeam, a fictional mid-market B2B SaaS company. Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Company details are illustrative and not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Northbeam support reps use an AI assistant to draft replies to customer tickets. It sometimes ignores the tone and format rules support leads set for it — a reply comes back too casual, or in plain prose when the ticketing tool expects a structured draft. The team's first instinct is to escalate it as "the model isn't good enough" and ask engineering to swap in a better one. That instinct skips a cheaper, faster question: what did the model actually see when it produced that answer?
+Staylane support reps use an AI assistant to draft replies to guest and host tickets. It sometimes ignores the tone and format rules support leads set for it — a reply comes back too casual, or in plain prose when the ticketing tool expects a structured draft. The team's first instinct is to escalate it as "the model isn't good enough" and ask engineering to swap in a better one. That instinct skips a cheaper, faster question: what did the model actually see when it produced that answer?
 
 ## 2. Product decision
 
@@ -15,7 +15,7 @@ Before any inconsistency gets escalated as a model-quality issue, require a stan
 | Looks like | Actually is | Fix |
 |---|---|---|
 | Model "ignored" an instruction | Prompt problem — the instruction was ambiguous or buried | Rewrite the instruction, don't swap the model |
-| Model answer is inconsistent across similar tickets | Context problem — each ticket's context bundle differs (missing policy text, stale account data, too much irrelevant history) | Fix what's fed in, not how it's asked |
+| Model answer is inconsistent across similar tickets | Context problem — each ticket's context bundle differs (missing policy text, stale booking data, too much irrelevant history) | Fix what's fed in, not how it's asked |
 | Model genuinely can't do the task reliably even with a clear prompt and clean context | Model-capability limit | Only now is "better model" the right ask |
 
 Paired with that: any assistant output that feeds back into the ticketing system must return structured output (a fixed schema — draft text, tone tag, confidence flag) instead of free text. Free text is cheap to generate and expensive to parse reliably downstream; a schema turns the output into something a workflow can consume without a human eyeballing format every time.
@@ -23,14 +23,14 @@ Paired with that: any assistant output that feeds back into the ticketing system
 ## 3. How the system works
 
 - A **system prompt** sets the assistant's role, tone, and boundaries once, persisting for the session — it's the main lever to change behavior without touching the model.
-- Each ticket's **context bundle** is deliberately narrow: the current ticket text, account tier, and a short policy excerpt — not the full interaction history. Context is a budget, not a free add-on; every extra token competes for the model's attention and costs money and latency.
+- Each ticket's **context bundle** is deliberately narrow: the current ticket text, the booking details (dates, listing, and its cancellation policy), and a short policy excerpt — not the full interaction history. Context is a budget, not a free add-on; every extra token competes for the model's attention and costs money and latency.
 - **2-3 few-shot examples** anchor the reply format and tone, paid for in tokens.
 - The model returns **structured JSON** (draft, tone tag, confidence flag) so the ticketing tool can insert the draft without a parsing step.
 
 ```mermaid
 flowchart LR
     A[Ticket text] --> D[Context bundle]
-    B[Account tier] --> D
+    B[Booking details] --> D
     C[Policy excerpt] --> D
     D --> E[System prompt + few-shot examples]
     E --> F[LLM]

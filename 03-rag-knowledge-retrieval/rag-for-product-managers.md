@@ -2,11 +2,11 @@
 
 > Retrieval quality caps answer quality — chunking, search strategy, and reranking decide whether the model ever had the right information in front of it, before it generates a single word.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Northbeam's support reps have a ticket-drafting assistant (built in earlier work): it drafts replies, tags tone, and flags low-confidence output for review. But the citations in those drafts point to whatever policy excerpt a rep happened to paste into the conversation. Nothing guarantees the pasted excerpt is correct, current, or even relevant — a rep in a hurry pastes the first section that looks close enough. The assistant's citation UI was built to earn trust, but the thing it's citing isn't reliably sourced yet. The problem isn't the model's writing — it's that nobody has solved what information the model gets to see.
+Staylane's support reps have a ticket-drafting assistant (built in earlier work): it drafts replies, tags tone, and flags low-confidence output for review. But the citations in those drafts point to whatever policy excerpt a rep happened to paste into the conversation. Nothing guarantees the pasted excerpt is correct, current, or even relevant — a rep in a hurry pastes the first section that looks close enough. The assistant's citation UI was built to earn trust, but the thing it's citing isn't reliably sourced yet. The problem isn't the model's writing — it's that nobody has solved what information the model gets to see.
 
 ## 2. Product decision
 
@@ -14,9 +14,9 @@ Northbeam's support reps have a ticket-drafting assistant (built in earlier work
 |---|---|
 | Keep manual paste-in, improve the citation UI | Doesn't fix the root problem — a well-formatted citation of the wrong excerpt is still wrong |
 | Vector search only over the policy library | Fails on exact-match lookups (policy numbers, error codes) that reps rely on daily — semantic similarity isn't built for literal strings |
-| **Hybrid search (vector + keyword) with a reranking pass, auto-retrieved** | Catches both "what's the policy on late refunds" (semantic) and "policy 4.2.1" (exact) queries, and reranking filters the initial candidate pool down to the one chunk that actually answers the question |
+| **Hybrid search (vector + keyword) with a reranking pass, auto-retrieved** | Catches both "what's the policy on late cancellations" (semantic) and "policy 4.2.1" (exact) queries, and reranking filters the initial candidate pool down to the one chunk that actually answers the question |
 
-Chosen: replace manual paste-in with automatic retrieval over Northbeam's policy documents, using hybrid search followed by a reranking step, with the top result feeding the existing draft-plus-citation UI unchanged.
+Chosen: replace manual paste-in with automatic retrieval over Staylane's policy documents, using hybrid search followed by a reranking step, with the top result feeding the existing draft-plus-citation UI unchanged.
 
 ## 3. How the system works
 

@@ -2,11 +2,11 @@
 
 > Most "should we use GenAI" conversations skip the more useful question — when GenAI technically works but is still the wrong choice. That judgment call is where a PM earns their seat at the table.
 
-*Scenario: Northbeam, a fictional mid-market B2B SaaS company. Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Company details are illustrative and not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Northbeam leadership issues an "add AI everywhere" mandate. One target: an internal policy-lookup tool — support agents asking things like "what's our refund policy for enterprise customers past the 30-day window?" The proposal on the table is a GenAI chatbot. But the actual need is surfacing the exact, current policy text, not a generated paraphrase of it. A chatbot would technically work here — it just isn't the right layer for a question that already has one correct, literal answer sitting in a document.
+Staylane leadership issues an "add AI everywhere" mandate. One target: an internal policy-lookup tool — support reps asking things like "what does a guest get back if they cancel three days before check-in on a listing with our Moderate cancellation policy?" The proposal on the table is a GenAI chatbot. But the actual need is surfacing the exact, current policy text, not a generated paraphrase of it. A chatbot would technically work here — it just isn't the right layer for a question that already has one correct, literal answer sitting in a document.
 
 ## 2. Product decision
 
@@ -26,14 +26,14 @@ For the policy-lookup case: none of the "GenAI earns its place" conditions apply
 
 Two designs over the same policy documents, contrasted:
 
-- **(a) Search / retrieval:** agent query → index lookup → return the exact source passage, verbatim. No generation step. The answer today is byte-identical to the answer tomorrow, as long as the underlying policy hasn't changed.
-- **(b) GenAI chat layer:** agent query → retrieve relevant passage(s) → an LLM generates a new answer *in its own words*. Even when retrieval was correct, the generation step introduces paraphrase drift — the model can restate a number, a date, or a condition slightly wrong while sounding completely confident.
+- **(a) Search / retrieval:** rep query → index lookup → return the exact source passage, verbatim. No generation step. The answer today is byte-identical to the answer tomorrow, as long as the underlying policy hasn't changed.
+- **(b) GenAI chat layer:** rep query → retrieve relevant passage(s) → an LLM generates a new answer *in its own words*. Even when retrieval was correct, the generation step introduces paraphrase drift — the model can restate a number, a date, or a condition slightly wrong while sounding completely confident.
 
 The failure mode isn't retrieval — it's that generation gets added on top of a correct retrieval, for a task that never needed generation in the first place.
 
 ## 4. Risks and trade-offs
 
-- **Generated policy language can drift from the literal, current policy** — and for refund/compliance-adjacent answers, that drift creates real liability, not just an awkward sentence.
+- **Generated policy language can drift from the literal, current policy** — and for refund/compliance-adjacent answers, that drift creates real liability, not just an awkward sentence. This has already happened in public: in February 2024 a Canadian tribunal held Air Canada responsible for its website chatbot's wrong answer about bereavement fares and ordered it to pay the traveller just over CA$650, rejecting the airline's argument that it wasn't liable for what the chatbot said (see [data sources](../data-sources.md)).
 - **The deterministic option can feel like more friction** ("why can't it just answer me in plain language") — a genuine product cost, not only a technical one. Search returns a passage; it doesn't have a conversational tone. That trade-off needs to be owned, not hidden.
 - **Search/indexing has its own failure modes** — stale documents, poor query matching, policies that are genuinely ambiguous and would benefit from a human (not a model) interpreting them. "Don't use GenAI" isn't "don't invest in the alternative."
 

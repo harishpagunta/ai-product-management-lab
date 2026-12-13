@@ -1,0 +1,33 @@
+# Data Sources
+
+Staylane, the company in every artifact, is fictional. The numbers that matter are not. This page lists the public datasets and published figures the lab uses, so every number can be traced back to where it came from.
+
+Three rules:
+
+- A real figure is quoted with its source and date.
+- Datasets are linked, not copied into this repo.
+- Any number about Staylane itself is an estimate and is labelled as one.
+
+## Public datasets
+
+| Dataset | What it holds | Licence | How the lab uses it |
+| --- | --- | --- | --- |
+| [Inside Airbnb](https://insideairbnb.com/get-the-data/) | Listings, availability calendars and reviews for cities worldwide, collected from public Airbnb pages | CC BY 4.0 (credit Inside Airbnb) | Sizing host-side problems: hosts with many listings, shrinking availability, complaint themes in reviews |
+| [Hotel booking demand datasets](https://repositorio.iscte-iul.pt/bitstream/10071/16929/1/Hotelbookingdemanddatasets.pdf) (Antonio, Almeida and Nunes, *Data in Brief*, 2019) | 119,390 bookings from two hotels in Portugal, a resort hotel (40,060) and a city hotel (79,330), for arrivals from July 2015 to August 2017, including whether each booking was cancelled | Article under CC BY 4.0; no separate licence stated for the data, so it is linked, not copied | Cancellation baselines: about 28% of the resort hotel's bookings and 42% of the city hotel's were cancelled (computed from the paper's tables) |
+| [Bitext hospitality support dataset](https://huggingface.co/datasets/bitext/Bitext-hospitality-llm-chatbot-training-dataset) | 25,000 synthetic customer questions and answers across 25 intents | CDLA-Sharing 1.0 (attribution; a changed version must keep the same licence) | Wording variety for eval test sets, kept in the reviewed synthetic slice |
+| [Bitext travel support dataset](https://huggingface.co/datasets/bitext/Bitext-travel-llm-chatbot-training-dataset) | 31,658 synthetic questions and answers across 33 intents, such as cancelling a trip | CDLA-Sharing 1.0 | Same as above |
+| [τ²-bench](https://github.com/sierra-research/tau2-bench) (Sierra) | Agent benchmark: written policies, tools over a mock database, and fixed tasks for domains including airline, retail and telecom | MIT | Template for the agent scenario suite in Day 18 |
+
+## Published figures
+
+| Figure | Source | Used in |
+| --- | --- | --- |
+| Airbnb's AI agent handles roughly a third of its North America customer support issues; Airbnb expects more than 30% of all its support tickets to be handled by AI within a year as it expands worldwide | [TechCrunch, Feb 13, 2026](https://techcrunch.com/2026/02/13/airbnb-says-a-third-of-its-customer-support-is-now-handled-by-ai-in-the-u-s-and-canada/) | Day 1, capstone |
+| Booking Holdings credited generative AI for a 10% year-over-year drop in customer service cost per booking, while bookings grew about 10% | [PYMNTS, Feb 18, 2026](https://www.pymnts.com/earnings/2026/ai-cuts-booking-holdings-customer-service-costs-10-as-volumes-rise/) | Capstone |
+| Klarna's AI assistant handled 2.3 million conversations in its first month, two-thirds of its customer service chats, the work of about 700 full-time agents, with resolution in under 2 minutes versus 11 and 25% fewer repeat inquiries | [Klarna press release, Feb 27, 2024](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/) | Planned for the rollout and metrics days |
+| Klarna later said its push to cut costs with AI had gone too far and began bringing more human agents back into customer service | [Bloomberg, May 8, 2025](https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service) | Planned for the rollout and metrics days: keep a human path |
+| A Canadian tribunal held Air Canada responsible for its website chatbot's wrong answer about bereavement fares and ordered it to pay the traveller just over CA$650 | [CTV News, Feb 14, 2024](https://www.ctvnews.ca/vancouver/article/air-canadas-chatbot-gave-a-bc-man-the-wrong-information-now-the-airline-has-to-pay-for-the-mistake/) · [Global News, Feb 15, 2024](https://globalnews.ca/news/10297307/air-canada-chatbot-error-bc-ruling) | Day 2 |
+
+## How these numbers are used
+
+Public figures set the size of the problem and realistic targets. Staylane's own volumes, costs and pass rates are estimates, built from these figures where possible and labelled as estimates in each artifact. When a later artifact runs a hands-on experiment, its results will be reported as measured, with the dataset and version named here.

@@ -2,11 +2,11 @@
 
 > Most enterprise AI features fail not because the model was wrong, but because the team picked the wrong intelligence layer — rules, classic ML, or GenAI — for the job.
 
-*Scenario: Northbeam, a fictional mid-market B2B SaaS company. Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Company details are illustrative and not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Northbeam's support team is drowning in inbound tickets, and "let's use AI" has become the default pitch for almost any feature involving text or judgment — routing tickets, drafting replies, flagging churn risk. The problem is that "AI" is being used as a single word for three very different kinds of systems, each with different cost, risk, and reliability profiles. Teams skip the step of asking *which* layer actually fits the job, and default to the most generative (and most expensive, least predictable) option because it's the most visible one right now.
+Staylane's support team handles a steady flood of guest and host tickets — cancellations, refunds, check-in problems, listing questions — and "let's use AI" has become the default pitch for almost any feature involving text or judgment: routing tickets, drafting replies, flagging hosts likely to leave the platform. The pressure is real: Airbnb has said publicly that its AI agent now handles roughly a third of its North America support issues (see [data sources](../data-sources.md)), so a smaller rival like Staylane is being asked the same question. The problem is that "AI" is being used as a single word for three very different kinds of systems, each with different cost, risk, and reliability profiles. Teams skip the step of asking *which* layer actually fits the job, and default to the most generative (and most expensive, least predictable) option because it's the most visible one right now.
 
 This matters because the wrong layer shows up later as a production problem: a GenAI feature deployed where a deterministic rule would have been cheaper and more auditable, or a rules engine stretched past its breaking point where a classifier was needed. Both cost the company credibility with users and with leadership.
 
@@ -25,7 +25,7 @@ The decision isn't "should we use AI" — it's "which layer of intelligence does
 | Cost and latency sensitivity | Near-zero marginal cost | Low, after training | Per-call cost and latency, compounding at scale |
 | Maintainability as rules/edge-cases grow | Degrades fast past a few dozen rules | Stable if retrained | Stable, but needs evaluation infrastructure |
 
-For Northbeam's ticket routing specifically: a rules engine handles the top 5 "obvious" categories cheaply and transparently; a classifier is the right fit once there's a year of labeled ticket data and the categories are closed-set; GenAI earns its place only at the edges — drafting a reply, summarizing a long thread, or handling genuinely open-ended requests a closed taxonomy can't capture.
+For Staylane's ticket routing specifically: a rules engine handles the top 5 "obvious" categories cheaply and transparently; a classifier is the right fit once there's a year of labeled ticket data and the categories are closed-set; GenAI earns its place only at the edges — drafting a reply, summarizing a long thread, or handling genuinely open-ended requests a closed taxonomy can't capture.
 
 **Rejected approach:** routing every ticket through an LLM classifier from day one. It would have worked, but at higher cost and lower auditability than a rules + classic ML combination for a problem that's 80% closed-set.
 
@@ -45,8 +45,8 @@ The three sit on a spectrum of *how predictable the output is* and *how that beh
 - **Context window** — the total tokens (prompt + any injected context + the reply) a single call can hold. Exceed it and the call truncates or fails; this is why "just read the whole document" isn't always an option.
 - **Temperature** — how much randomness the sampling step allows. Near zero, the model almost always picks the most likely next token (consistent, "safe"); higher, it samples more broadly (varied, occasionally surprising). This is a product-facing setting, not just a model parameter — it's worth specifying deliberately rather than leaving at a default.
 
-**Worked example — a billing dispute ticket.** A customer emails: "I was charged twice, please refund the extra charge."
-- *Deterministic path:* a classifier flags the ticket as a billing dispute → fixed logic checks the billing system for an actual duplicate charge → if confirmed, a defined refund workflow fires. Same input always produces the same output; a QA engineer can write "given a confirmed duplicate charge, assert refund = $X."
+**Worked example — a double-charge ticket.** A guest emails: "I was charged twice for my booking, please refund the extra charge."
+- *Deterministic path:* a classifier flags the ticket as a billing dispute → fixed logic checks the payments system for an actual duplicate charge → if confirmed, a defined refund workflow fires. Same input always produces the same output; a QA engineer can write "given a confirmed duplicate charge, assert refund = $X."
 - *Probabilistic path:* an LLM reads the email and generates a reply — it might apologize and promise a refund, ask a clarifying question, or (if context is thin) state a refund amount that doesn't match the real duplicate charge. Run twice, the same email can get two different replies, and there's no single "assert X" test for that — only a measured rate of correct replies across a review sample.
 - *The decision this forces:* the refund determination itself stays deterministic and auditable; GenAI's legitimate role is narrower — drafting the empathetic reply *around* a decision the deterministic system already made. Letting the model both decide the refund and communicate it is the "wrong layer" failure this framework exists to catch.
 
@@ -57,7 +57,7 @@ The three sit on a spectrum of *how predictable the output is* and *how that beh
 - **GenAI:** adds non-determinism, hallucination risk, per-call cost, and latency that compounds at scale — quality can't be nailed down to a single "pass/fail" test the way traditional QA expects. Two mechanical risks sit underneath this: context-window truncation (a reply silently cut off mid-thought because the call hit its token cap, distinct from hallucination) and an unset or default temperature (nobody deliberately decided how consistent vs. varied the output should be).
 - **Cross-cutting risk:** choosing GenAI by default when a cheaper, more auditable layer would do raises both cost and governance risk, especially for anything touching billing, compliance, or anything where a wrong answer has real consequences.
 
-Mitigation at Northbeam: keep the rules engine and classifier doing the deterministic, high-volume, closed-set work; reserve GenAI for genuinely open-ended tasks, and always behind human review until its error rate is measured and acceptable for the specific context.
+Mitigation at Staylane: keep the rules engine and classifier doing the deterministic, high-volume, closed-set work; reserve GenAI for genuinely open-ended tasks, and always behind human review until its error rate is measured and acceptable for the specific context.
 
 ## 5. How I would measure success
 

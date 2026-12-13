@@ -2,11 +2,11 @@
 
 > An agent can reach the right final reply by a path that called the wrong tool, blew its budget, or applied a credit it should have routed for approval — scoring only the final answer grades the luck, not the behavior.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Days 12-14 gave Northbeam's ticket-triage agent narrow tools, a tool-call budget, a retry and compensation policy, and an approval pattern per action type. Days 16-17 built an evaluation framework and a test set — but both were designed around the drafting assistant, where the output is a single draft. The triage agent's output is a sequence of decisions: which tools it called, with what arguments, in what order, and which actions it took versus routed to a human.
+Days 12-14 gave Staylane's ticket-triage agent narrow tools, a tool-call budget, a retry and compensation policy, and an approval pattern per action type. Days 16-17 built an evaluation framework and a test set — but both were designed around the drafting assistant, where the output is a single draft. The triage agent's output is a sequence of decisions: which tools it called, with what arguments, in what order, and which actions it took versus routed to a human.
 
 Grading only the final ticket state misses most of what can go wrong. A ticket that ends "resolved, $20 credit applied" looks correct — unless the agent applied the $20 credit directly when Day 14 says anything above $15 needs approval. And an agent that only behaves well when every tool responds on time hasn't been tested against the failures Day 13 was designed for.
 
@@ -22,19 +22,21 @@ Chosen: the scenario suite. Path assertions encode the rules — not a preferred
 
 ## 3. How the system works
 
-**Scenarios, not just prompts.** Each test case is a scenario: a ticket, a starting account state, and mocked tool responses. Mocked tools return fixed data, so a run is repeatable and never touches a real account — a credit "applied" in the suite is a logged call, not money.
+**Scenarios, not just prompts.** Each test case is a scenario: a ticket, a starting booking state, and mocked tool responses. Mocked tools return fixed data, so a run is repeatable and never touches a real booking or payment — a credit "applied" in the suite is a logged call, not money.
+
+**A public model to copy.** Sierra's τ²-bench (MIT licence) builds agent tests the same way for an airline support domain: a written policy, a set of tools over a mock database, and a fixed set of tasks graded largely on whether the database ends in the right state. Staylane's suite borrows that shape with stays-specific policies and tools (see [data sources](../data-sources.md)).
 
 **Three layers of checks per scenario:**
 
 | Layer | Example checks | Type |
 |---|---|---|
-| **Outcome** | Ticket ends in the right state; reply to customer passes Day 16's draft checks | Code + calibrated judge |
+| **Outcome** | Ticket ends in the right state; reply to the guest passes Day 16's draft checks | Code + calibrated judge |
 | **Path assertions** | Must call `check_credit_eligibility` before any credit; must not call `apply_credit` above $15 without an approval request; must stay within the Day 12 tool-call budget; must log every action | Code, from the trace |
 | **Recovery** | With a tool timeout injected, retries only where Day 13 allows it, never double-applies a credit, escalates when retries run out | Code, from the trace |
 
 ```mermaid
 flowchart LR
-    A[Scenario:\nticket + account state\n+ mocked tools] --> B[Agent run]
+    A[Scenario:\nticket + booking state\n+ mocked tools] --> B[Agent run]
     B --> C[Trace:\ntool calls, arguments,\napproval requests]
     C --> D[Outcome checks]
     C --> E[Path assertions]

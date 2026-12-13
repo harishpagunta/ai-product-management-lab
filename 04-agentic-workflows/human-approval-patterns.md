@@ -2,11 +2,11 @@
 
 > "Put a human in the loop" sounds like one safety answer, but it's actually four different patterns with different costs and different risks — applying the wrong one either kills the automation's value or removes a check exactly where it was needed.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Northbeam wants the ticket-triage agent (Days 12-13) to actually resolve tickets — including applying credits — not just draft and hand everything to a rep. The team's default answer to "is this safe" is "put a human in the loop," but that phrase covers at least four genuinely different designs: a human can approve before anything happens, edit a draft before it executes, take the whole case over (escalate), or review what already happened after the fact (audit). Applying one pattern everywhere either bottlenecks every low-risk action behind a human reviewer, or removes oversight from exactly the action that most needed it.
+Staylane wants the ticket-triage agent (Days 12-13) to actually resolve tickets — including applying credits — not just draft and hand everything to a rep. The team's default answer to "is this safe" is "put a human in the loop," but that phrase covers at least four genuinely different designs: a human can approve before anything happens, edit a draft before it executes, take the whole case over (escalate), or review what already happened after the fact (audit). Applying one pattern everywhere either bottlenecks every low-risk action behind a human reviewer, or removes oversight from exactly the action that most needed it.
 
 ## 2. Product decision
 

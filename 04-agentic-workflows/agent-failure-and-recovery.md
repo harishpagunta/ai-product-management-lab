@@ -2,18 +2,18 @@
 
 > An agent design that only specifies the happy path isn't finished — the real test is what happens when a tool call times out halfway through a side effect, and "retry everything" or "retry nothing" are both wrong answers applied to every tool.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Day 12 gave Northbeam's ticket-triage agent narrow tools, an audit log, and a bounded tool-call loop — but it assumed every tool call either cleanly succeeds or cleanly fails. Reality is messier: a `check_credit_eligibility` call can time out after partially executing, a `create_escalation` call can succeed on the backend but fail to return confirmation to the agent, and nothing in the Day 12 design says what happens next. Left unaddressed, the agent either stops entirely and loses the ticket, or — worse — keeps reasoning as if a call succeeded when it didn't, producing a confidently wrong resolution on top of a silent failure.
+Day 12 gave Staylane's ticket-triage agent narrow tools, an audit log, and a bounded tool-call loop — but it assumed every tool call either cleanly succeeds or cleanly fails. Reality is messier: a `check_credit_eligibility` call can time out after partially executing, a `create_escalation` call can succeed on the backend but fail to return confirmation to the agent, and nothing in the Day 12 design says what happens next. Left unaddressed, the agent either stops entirely and loses the ticket, or — worse — keeps reasoning as if a call succeeded when it didn't, producing a confidently wrong resolution on top of a silent failure.
 
 ## 2. Product decision
 
 | Design question | Options considered | Chosen |
 |---|---|---|
-| **Retry policy** | Retry every failed call the same way up to N times, vs. no retries at all, vs. a per-tool policy | Per-tool policy: read-only tools (`lookup_account`) retry safely; side-effecting tools (`create_escalation`) retry only with an idempotency key; anything without a safe idempotency guarantee escalates immediately, no retry |
-| **Permissioning** | Each tool runs with the agent's full access, vs. each tool call scoped to the minimum credential it needs | Minimum scope per call — `create_escalation`'s credential can create a ticket and nothing else, even though the agent's broader task touches account and billing-adjacent data |
+| **Retry policy** | Retry every failed call the same way up to N times, vs. no retries at all, vs. a per-tool policy | Per-tool policy: read-only tools (`lookup_booking`) retry safely; side-effecting tools (`create_escalation`) retry only with an idempotency key; anything without a safe idempotency guarantee escalates immediately, no retry |
+| **Permissioning** | Each tool runs with the agent's full access, vs. each tool call scoped to the minimum credential it needs | Minimum scope per call — `create_escalation`'s credential can create a ticket and nothing else, even though the agent's broader task touches booking and payment-adjacent data |
 | **Partial failure handling** | Leave a partially-completed action as-is, vs. attempt an automated compensating action, vs. flag for manual reconciliation | Attempt compensation where it's itself safe and simple (e.g., retry the "mark resolved" step); flag for manual reconciliation where compensation isn't confidently automatable — never leave it silently half-done |
 
 ## 3. How the system works

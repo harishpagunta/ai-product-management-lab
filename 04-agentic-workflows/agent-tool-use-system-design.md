@@ -2,18 +2,18 @@
 
 > "Let the LLM decide what to do" isn't a system design — without a defined tool surface, bounded planning, and an explicit state log, an agent either can't take any real action or takes actions nobody can predict, audit, or roll back.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Day 11 flagged a genuine agent case: a ticket-triage agent that decides, per ticket, whether to resolve it automatically, escalate it, or ask the customer a clarifying question — unlike the fixed-workflow credit case, this path genuinely can't be predicted in advance. But "the agent decides" only describes the ambition, not the system. Without a defined set of tools, a bounded way to plan multi-step action, and a record of what actually happened, the agent either stays harmlessly inert (it can reason but can't act on anything real) or gets wired up to raw systems in a way nobody can predict, debug, or audit after the fact.
+Day 11 flagged a genuine agent case: a ticket-triage agent that decides, per ticket, whether to resolve it automatically, escalate it, or ask the guest or host a clarifying question — unlike the fixed-workflow credit case, this path genuinely can't be predicted in advance. But "the agent decides" only describes the ambition, not the system. Without a defined set of tools, a bounded way to plan multi-step action, and a record of what actually happened, the agent either stays harmlessly inert (it can reason but can't act on anything real) or gets wired up to raw systems in a way nobody can predict, debug, or audit after the fact.
 
 ## 2. Product decision
 
 | Design question | Options considered | Chosen |
 |---|---|---|
-| **Tool surface** | One broad "do anything" tool with raw API/database access, vs. a small set of narrow, purpose-built tools (`lookup_account`, `check_credit_eligibility`, `draft_reply`, `create_escalation`) | Narrow tools — a broad tool gives the agent the same unconstrained power as no tool design at all, defeating the point |
-| **Memory** | Persistent memory across tickets (the agent "remembers" past customers/cases), vs. session-scoped working memory only | Session-scoped only — cross-ticket memory raises privacy and correctness risk (stale context bleeding into an unrelated case) without a clear benefit for triage |
+| **Tool surface** | One broad "do anything" tool with raw API/database access, vs. a small set of narrow, purpose-built tools (`lookup_booking`, `check_credit_eligibility`, `draft_reply`, `create_escalation`) | Narrow tools — a broad tool gives the agent the same unconstrained power as no tool design at all, defeating the point |
+| **Memory** | Persistent memory across tickets (the agent "remembers" past guests/cases), vs. session-scoped working memory only | Session-scoped only — cross-ticket memory raises privacy and correctness risk (stale context bleeding into an unrelated case) without a clear benefit for triage |
 | **State tracking** | Rely on the model's internal reasoning trace as the record of what happened, vs. an explicit, append-only log of every tool call and result | Explicit state log — a reasoning trace isn't a reliable system-of-record; it can be inconsistent with what actually executed |
 | **Planning** | Unbounded iterative reasoning (the agent keeps going until it decides it's done), vs. a bounded loop with a fixed maximum number of tool calls | Bounded loop — caps runaway cost and unpredictable behavior; hitting the cap routes to escalation, not an unlimited retry |
 
@@ -22,7 +22,7 @@ Day 11 flagged a genuine agent case: a ticket-triage agent that decides, per tic
 ```mermaid
 flowchart TD
     A[Incoming ticket] --> B[Agent reasons:\nwhich tool, if any, is needed next?]
-    B --> C[Tool call from fixed set:\nlookup_account / check_eligibility /\ndraft_reply / create_escalation]
+    B --> C[Tool call from fixed set:\nlookup_booking / check_eligibility /\ndraft_reply / create_escalation]
     C --> D[Tool executes against real system]
     D --> E[Result returned to agent + appended to state log]
     E --> F{Done, or\nanother tool needed?}
@@ -34,7 +34,7 @@ flowchart TD
 ```
 
 - **Tools:** each tool has a constrained input/output schema mapped to one real system action — no tool is broad enough to do more than its name implies, which keeps the agent's possible actions enumerable and reviewable in advance, even though the *order* of calls isn't fixed.
-- **Memory:** working memory lives only within one ticket's run; nothing persists to the next ticket, so the agent can't carry stale or cross-customer context forward.
+- **Memory:** working memory lives only within one ticket's run; nothing persists to the next ticket, so the agent can't carry stale or cross-guest context forward.
 - **State:** every tool call and its result is appended to a log tied to the ticket, independent of the model's own narration of what it did — this is what makes the run auditable after the fact.
 - **Planning:** the agent iterates tool calls up to a fixed budget per ticket; exceeding the budget is itself a signal (the case is more complex than triage assumed) and routes to escalation by default, not to more attempts.
 

@@ -2,7 +2,7 @@
 
 > Rep complaints are a lagging, biased signal — loud users report, quiet failures don't; a lightweight weekly scorecard on precision, recall, and groundedness makes retrieval quality visible on a schedule the team controls, not the schedule a frustrated rep sets.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 

@@ -2,11 +2,11 @@
 
 > Every RAG failure gets reported the same way — "the AI got it wrong" — but retrieval miss, ranking failure, staleness, permission leak, hallucination, and context overload have six different root causes and six different fixes; treating them as one bug is how teams burn a sprint fixing the wrong layer.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Northbeam's ticket-drafting assistant now has hybrid search, reranking, permission-aware retrieval, and freshness sync (Days 8-9). It still occasionally produces a wrong-feeling draft, and when a rep flags one, the investigation starts from zero every time — engineering, support leads, and the PM each guess a different cause before anyone actually looks at what was retrieved. That guessing costs a full triage cycle before the real fix work even starts, and it costs more as the pipeline gets more layers: there are now at least six places a "bad answer" could have originated, and nobody has agreed on names for them.
+Staylane's ticket-drafting assistant now has hybrid search, reranking, permission-aware retrieval, and freshness sync (Days 8-9). It still occasionally produces a wrong-feeling draft, and when a rep flags one, the investigation starts from zero every time — engineering, support leads, and the PM each guess a different cause before anyone actually looks at what was retrieved. That guessing costs a full triage cycle before the real fix work even starts, and it costs more as the pipeline gets more layers: there are now at least six places a "bad answer" could have originated, and nobody has agreed on names for them.
 
 ## 2. Product decision
 

@@ -2,11 +2,11 @@
 
 > Where an AI feature appears, what it's allowed to read automatically, and how it shows its sourcing decide whether people actually trust and use it — these are product and UX decisions, not side effects of model quality.
 
-*Scenario: Northbeam, a fictional mid-market B2B SaaS company. Illustrative, not based on any employer's data. Continues the ticket-drafting assistant from `prompt-vs-context.md`.*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md). Continues the ticket-drafting assistant from `prompt-vs-context.md`.*
 
 ## 1. Problem
 
-Northbeam support reps now have an AI assistant that drafts ticket replies with structured output — a draft, a tone tag, and a confidence flag. But reps can't tell what a draft is actually based on. That produces two bad outcomes at once: some reps accept drafts blindly because the text reads fluently, others rewrite every draft from scratch because they don't trust any of it. Neither behavior is what the feature was built for, and the gap isn't model quality — it's that nothing in the experience shows a rep what the model saw or how sure it was.
+Staylane support reps now have an AI assistant that drafts ticket replies with structured output — a draft, a tone tag, and a confidence flag. But reps can't tell what a draft is actually based on. That produces two bad outcomes at once: some reps accept drafts blindly because the text reads fluently, others rewrite every draft from scratch because they don't trust any of it. Neither behavior is what the feature was built for, and the gap isn't model quality — it's that nothing in the experience shows a rep what the model saw or how sure it was.
 
 ## 2. Product decision
 
@@ -23,7 +23,7 @@ The common thread: don't let the model's fluency substitute for showing the rep 
 ## 3. How the system works
 
 - The assistant stays **inline in the ticket view** the rep is already working in — no separate surface to open, no context-switch.
-- Every factual or policy claim in a draft carries a **citation** pulled from the context bundle (e.g., "Source: Refund Policy v3") — reusing content the model already had, not a new retrieval step.
+- Every factual or policy claim in a draft carries a **citation** pulled from the context bundle (e.g., "Source: Cancellation Policy v3") — reusing content the model already had, not a new retrieval step.
 - The **confidence flag** from Day 6's structured output now drives UI behavior directly: high-confidence drafts auto-populate the reply field for review; low-confidence drafts are flagged "needs review" and withheld from auto-insert.
 - The **tone tag** renders as a small inline badge so a rep can tell at a glance whether the draft matches the ticket's register before reading the full text.
 

@@ -2,11 +2,11 @@
 
 > A retrieval pipeline that nails relevance but skips freshness and permissions is still an incident waiting to happen — ingestion, sync, and access control are separate systems with separate failure modes, not footnotes to search quality.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Day 8 fixed Northbeam's ticket-drafting assistant so it retrieves the right policy chunk instead of relying on a rep to paste one in. But the policy library behind that retrieval was built ad hoc: documents get added to the index whenever someone remembers to run the ingestion script, there's no defined re-sync cadence, and nothing enforces who is allowed to see what. That was tolerable while the index only held general support policies. It stops being tolerable now that Northbeam is expanding the same library into HR- and Legal-adjacent documents — disciplinary policy, contract templates — that most reps have no business reading. Retrieval can be mathematically perfect and still return a chunk from a document the requesting rep isn't permitted to see, or confidently cite a policy that was revoked last week. Those are two different failures, and neither is a search-quality problem.
+Day 8 fixed Staylane's ticket-drafting assistant so it retrieves the right policy chunk instead of relying on a rep to paste one in. But the policy library behind that retrieval was built ad hoc: documents get added to the index whenever someone remembers to run the ingestion script, there's no defined re-sync cadence, and nothing enforces who is allowed to see what. That was tolerable while the index only held general support policies. It stops being tolerable now that Staylane is expanding the same library into Trust & Safety and Legal documents — safety investigation playbooks, legal guidance on local short-stay rules that is still under review — that most reps have no business reading. Retrieval can be mathematically perfect and still return a chunk from a document the requesting rep isn't permitted to see, or confidently cite a policy that was revoked last week. Those are two different failures, and neither is a search-quality problem.
 
 ## 2. Product decision
 
@@ -22,7 +22,7 @@ Chosen: the third option. Ingestion tags do the cheap filtering; a query-time AC
 
 ```mermaid
 flowchart LR
-    A[Source systems: policy wiki, HR system, Legal store] -->|extract + detect permissions| B[Ingestion]
+    A[Source systems: policy wiki, Trust & Safety store, Legal store] -->|extract + detect permissions| B[Ingestion]
     B -->|chunk + tag| C[Chunk store]
     C -->|embedded| D[Vector index]
     C -->|indexed| E[Keyword index]

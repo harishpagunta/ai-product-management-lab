@@ -2,11 +2,11 @@
 
 > "Agent" is the exciting word, not the right default — the question is whether the sequence of steps is knowable in advance, and reaching for autonomy on a task that doesn't need it trades predictability for a capability nobody asked for.
 
-*Scenario: Northbeam (fictional company). Illustrative, not based on any employer's data.*
+*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
 
 ## 1. Problem
 
-Northbeam wants the ticket-drafting assistant (Days 6-10) to go further than drafting — resolve some routine tickets end-to-end instead of leaving every step to a rep. The first candidate: late-shipment complaints under a fixed dollar threshold get a standard credit, with no judgment call beyond confirming the ticket actually qualifies. The team's instinct is to call this "an agent," because that's the term everyone's using for the next wave of AI features. But what to build is a system-design decision, not a naming decision, and conflating the two risks building something riskier and harder to audit than the task actually requires.
+Staylane wants the ticket-drafting assistant (Days 6-10) to go further than drafting — resolve some routine tickets end-to-end instead of leaving every step to a rep. The first candidate: failed check-in complaints, where the host never sent the access details, get a standard credit under a fixed dollar threshold, with no judgment call beyond confirming the ticket actually qualifies. The team's instinct is to call this "an agent," because that's the term everyone's using for the next wave of AI features. But what to build is a system-design decision, not a naming decision, and conflating the two risks building something riskier and harder to audit than the task actually requires.
 
 ## 2. Product decision
 
@@ -29,7 +29,7 @@ flowchart TD
     A -->|No - the system must choose\nwhich tools/paths to use\nbased on intermediate results| D[Agent:\ndynamic planning]
 ```
 
-For Northbeam's credit-eligibility case: the sequence — classify ticket type, extract shipment details, check against the fixed eligibility rule, draft the credit memo, apply it — never changes. An LLM does the classification and extraction because ticket text is unstructured, but it never decides *which steps to run* or *in what order*; that's fixed by the workflow definition, which is exactly what keeps the whole thing auditable.
+For Staylane's credit-eligibility case: the sequence — classify ticket type, extract booking and check-in details, check against the fixed eligibility rule, draft the credit memo, apply it — never changes. An LLM does the classification and extraction because ticket text is unstructured, but it never decides *which steps to run* or *in what order*; that's fixed by the workflow definition, which is exactly what keeps the whole thing auditable.
 
 ## 4. Risks and trade-offs
 
