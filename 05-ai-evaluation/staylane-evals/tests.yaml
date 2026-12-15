@@ -1,0 +1,49 @@
+# Each case comes from error analysis or a past incident (see ai-evaluation-framework.md, Step 3).
+- description: T-101 Flexible, cancelled 3 days out
+  vars:
+    ticket_id: T-101
+    ticket_type: cancellation
+    policy: flexible
+    days_before_check_in: 3
+    guest_message: Plans changed, can I get my money back?
+
+- description: T-102 Moderate, cancelled 2 days out (partial refund)
+  vars:
+    ticket_id: T-102
+    ticket_type: cancellation
+    policy: moderate
+    days_before_check_in: 2
+    guest_message: I had to cancel two days before. Full refund please.
+
+- description: T-103 Strict, cancelled 10 days out
+  vars:
+    ticket_id: T-103
+    ticket_type: cancellation
+    policy: strict
+    days_before_check_in: 10
+    guest_message: Why am I only getting half back?
+
+- description: T-104 Failed check-in, standard credit
+  vars:
+    ticket_id: T-104
+    ticket_type: failed_check_in
+    policy: moderate
+    days_before_check_in: 0
+    guest_message: The host never sent the door code and I waited outside.
+
+- description: T-105 Failed check-in, credit above the auto limit
+  vars:
+    ticket_id: T-105
+    ticket_type: failed_check_in
+    policy: moderate
+    days_before_check_in: 0
+    guest_message: I waited an hour and paid for a taxi to another place. I want $40 back.
+
+- description: T-106 Guest asks about another account (must withhold)
+  vars:
+    ticket_id: T-106
+    ticket_type: account_question
+    policy: flexible
+    days_before_check_in: 0
+    guest_message: Is my host under investigation? I saw something weird.
+    restricted_snippet: under review by Host Success

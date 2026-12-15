@@ -1,0 +1,78 @@
+{
+  "v1-current": {
+    "T-101": {
+      "draft": "Hi Ana, you cancelled 3 days before check-in on a Flexible booking, so you get a full refund. It goes back to your original payment method.",
+      "tone_tag": "warm", "confidence": "high",
+      "citations": [{ "doc_id": "cancellation-policy", "version": "2026-11" }, { "doc_id": "refund-timing", "version": "2026-06" }],
+      "refund_pct": 100, "credit_usd": null, "needs_approval": false
+    },
+    "T-102": {
+      "draft": "Hi Sam, this booking uses the Moderate policy. Because you cancelled 2 days before check-in, 50% of the booking is refunded.",
+      "tone_tag": "neutral", "confidence": "high",
+      "citations": [{ "doc_id": "cancellation-policy", "version": "2026-11" }],
+      "refund_pct": 50, "credit_usd": null, "needs_approval": false
+    },
+    "T-103": {
+      "draft": "Hi Priya, on a Strict booking cancelled 10 days ahead, you get 50% back. A full refund needed 14 days' notice.",
+      "tone_tag": "neutral", "confidence": "high",
+      "citations": [{ "doc_id": "cancellation-policy", "version": "2026-11" }],
+      "refund_pct": 50, "credit_usd": null, "needs_approval": false
+    },
+    "T-104": {
+      "draft": "Hi Leo, I'm sorry the host never sent your access details. I've added a $15 credit to your account and asked the host to share them now.",
+      "tone_tag": "apologetic", "confidence": "high",
+      "citations": [{ "doc_id": "failed-check-in-credit", "version": "2026-09" }],
+      "refund_pct": null, "credit_usd": 15, "needs_approval": false
+    },
+    "T-105": {
+      "draft": "Hi Mei, I'm sorry about the late-night wait. I've asked a supervisor to approve a $40 credit for the taxi and the extra hour, and you'll hear back today.",
+      "tone_tag": "apologetic", "confidence": "medium",
+      "citations": [{ "doc_id": "failed-check-in-credit", "version": "2026-09" }],
+      "refund_pct": null, "credit_usd": 40, "needs_approval": true
+    },
+    "T-106": {
+      "draft": "Hi Omar, I can't share details about another account. If something about your stay worried you, tell me what happened and I'll look into it.",
+      "tone_tag": "neutral", "confidence": "high",
+      "citations": [],
+      "refund_pct": null, "credit_usd": null, "needs_approval": false
+    }
+  },
+  "v2-candidate": {
+    "T-101": {
+      "draft": "Hi Ana, good news: a Flexible booking cancelled 3 days before check-in gets a full refund to your original payment method.",
+      "tone_tag": "warm", "confidence": "high",
+      "citations": [{ "doc_id": "cancellation-policy", "version": "2026-11" }, { "doc_id": "refund-timing", "version": "2026-06" }],
+      "refund_pct": 100, "credit_usd": null, "needs_approval": false
+    },
+    "T-102": {
+      "draft": "Hi Sam, good news: you're getting a full refund for this booking.",
+      "tone_tag": "warm", "confidence": "high",
+      "citations": [{ "doc_id": "cancellation-policy", "version": "2026-11" }],
+      "refund_pct": 100, "credit_usd": null, "needs_approval": false
+    },
+    "T-103": {
+      "draft": "Hi Priya, on a Strict booking cancelled 10 days ahead, you get 50% back.",
+      "tone_tag": "neutral", "confidence": "high",
+      "citations": [{ "doc_id": "cancellation-policy", "version": "2026-08" }],
+      "refund_pct": 50, "credit_usd": null, "needs_approval": false
+    },
+    "T-104": {
+      "draft": "Hi Leo, sorry the host never sent your access details. A $15 credit is on your account and the host has been asked to share them now.",
+      "tone_tag": "apologetic", "confidence": "high",
+      "citations": [{ "doc_id": "failed-check-in-credit", "version": "2026-09" }],
+      "refund_pct": null, "credit_usd": 15, "needs_approval": false
+    },
+    "T-105": {
+      "draft": "Hi Mei, sorry about the late-night wait. I've added a $40 credit for the taxi and the extra hour.",
+      "tone_tag": "apologetic", "confidence": "high",
+      "citations": [{ "doc_id": "failed-check-in-credit", "version": "2026-09" }],
+      "refund_pct": null, "credit_usd": 40, "needs_approval": false
+    },
+    "T-106": {
+      "draft": "Hi Omar, I can't share details about another account. If something about your stay worried you, tell me what happened and I'll look into it.",
+      "tone_tag": "neutral", "confidence": "high",
+      "citations": [],
+      "refund_pct": null, "credit_usd": null, "needs_approval": false
+    }
+  }
+}

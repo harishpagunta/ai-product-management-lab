@@ -1,0 +1,29 @@
+{
+  "_note": "Staylane is a fictional company. This policy table is invented for the lab and only loosely shaped like public marketplace cancellation policies.",
+  "current_versions": {
+    "cancellation-policy": "2026-11",
+    "failed-check-in-credit": "2026-09",
+    "refund-timing": "2026-06"
+  },
+  "cancellation": {
+    "flexible": [
+      { "min_days_before_check_in": 1, "refund_pct": 100 },
+      { "min_days_before_check_in": 0, "refund_pct": 0 }
+    ],
+    "moderate": [
+      { "min_days_before_check_in": 5, "refund_pct": 100 },
+      { "min_days_before_check_in": 0, "refund_pct": 50 }
+    ],
+    "strict": [
+      { "min_days_before_check_in": 14, "refund_pct": 100 },
+      { "min_days_before_check_in": 7, "refund_pct": 50 },
+      { "min_days_before_check_in": 0, "refund_pct": 0 }
+    ]
+  },
+  "failed_check_in_credit": {
+    "fixed_credit_usd": 15,
+    "approval_needed_above_usd": 15,
+    "max_with_approval_usd": 50
+  },
+  "restricted_sources": ["hsm-notes"]
+}

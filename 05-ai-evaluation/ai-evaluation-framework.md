@@ -74,5 +74,7 @@ For the ticket-triage agent (Days 12-14), the same framework adds one layer: eva
 - **Guardrail metric:** eval cycle time per change — if running evals adds days to a prompt tweak, the team will start skipping them.
 - **Guardrail metric:** permission-leak cases pass at 100%; any failure blocks release, no tolerance.
 
+**Run it:** [`staylane-evals/`](staylane-evals/) turns Steps 2 and 3 into a promptfoo suite that runs offline. It compares the current release with a candidate prompt and blocks the candidate on a wrong refund tier, a stale policy citation and a credit that skipped approval.
+
 ---
 **Related:** [`03-rag-knowledge-retrieval/retrieval-quality-scorecard.md`](../03-rag-knowledge-retrieval/retrieval-quality-scorecard.md) · [`03-rag-knowledge-retrieval/rag-failure-modes.md`](../03-rag-knowledge-retrieval/rag-failure-modes.md) · [`04-agentic-workflows/human-approval-patterns.md`](../04-agentic-workflows/human-approval-patterns.md)

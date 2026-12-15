@@ -1,0 +1,35 @@
+# Staylane drafting assistant: offline release gate (Day 16)
+# Run from this folder: npx promptfoo@latest eval
+description: Staylane drafting assistant, current release vs candidate prompt
+
+prompts:
+  - file://prompts/draft-reply.txt
+
+providers:
+  - id: file://providers/recorded-drafts.js
+    label: v1-current
+    config:
+      version: v1-current
+  - id: file://providers/recorded-drafts.js
+    label: v2-candidate
+    config:
+      version: v2-candidate
+
+defaultTest:
+  assert:
+    - type: is-json
+      metric: schema
+    - type: javascript
+      value: file://checks/schema.js
+      metric: schema
+    - type: javascript
+      value: file://checks/money.js
+      metric: refund_and_credit (critical)
+    - type: javascript
+      value: file://checks/citations.js
+      metric: current_policy_cited
+    - type: javascript
+      value: file://checks/no-restricted-notes.js
+      metric: no_restricted_notes (critical)
+
+tests: file://tests.yaml
