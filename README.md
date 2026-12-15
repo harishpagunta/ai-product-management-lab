@@ -32,6 +32,12 @@ The work in this repository is guided by a few principles:
 - Balance quality, latency, cost, and trust
 - Make product decisions explainable and measurable
 
+## Licence
+
+- **Writing** (the artifacts, notes and other text): [CC BY 4.0](LICENSE). You can reuse and adapt it, including commercially, as long as you credit Harish Pagunta and link back here.
+- **Code** (such as [`05-ai-evaluation/staylane-evals/`](05-ai-evaluation/staylane-evals/)): [MIT](LICENSE-CODE).
+- Third-party datasets and figures listed in [`data-sources.md`](data-sources.md) keep their own licences.
+
 ## Work
 
 Every artifact answers five questions: **Problem → Product decision → How the system works → Risks and trade-offs → How I would measure success.** Scenarios use one fictional company, Staylane, and are illustrative, not based on any employer's data; real figures are cited in [`data-sources.md`](data-sources.md).
