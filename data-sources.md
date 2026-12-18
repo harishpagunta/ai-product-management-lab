@@ -32,6 +32,7 @@ Three rules:
 | New York City's MyCity chatbot, built on Microsoft's Azure AI services, told businesses they could take workers' tips, refuse Section 8 vouchers and go cashless, all against city law, and gave inconsistent answers to the same question | [The Markup, Mar 29, 2024](https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law) | Day 3 |
 | Zillow shut down Zillow Offers after losing about $304 million in a quarter and cut about 25% of its staff; CEO Rich Barton said the unpredictability in forecasting home prices far exceeded what Zillow anticipated | [NPR, Nov 3, 2021](https://www.npr.org/2021/11/03/1051941654/zillow-will-stop-buying-and-renovating-homes-and-cut-25-of-its-workforce) | Day 4 |
 | Morgan Stanley's internal GPT-4 assistant for financial advisors works over about 100,000 firm documents; every use case went through an evaluation framework before rollout; over 98% of advisor teams use it | [OpenAI customer story, Morgan Stanley](https://openai.com/index/morgan-stanley/) (undated page, read Dec 18, 2026) | Day 5 |
+| With Structured Outputs, gpt-4o-2024-08-06 scored 100% on OpenAI's complex JSON schema following evaluation; gpt-4-0613 scored under 40% | [OpenAI, "Introducing Structured Outputs in the API", Aug 6, 2024](https://openai.com/index/introducing-structured-outputs-in-the-api/) | Day 6 |
 
 ## How these numbers are used
 

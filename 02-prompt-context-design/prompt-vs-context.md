@@ -20,11 +20,13 @@ Before any inconsistency gets escalated as a model-quality issue, require a stan
 
 Paired with that: any assistant output that feeds back into the ticketing system must return structured output (a fixed schema — draft text, tone tag, confidence flag) instead of free text. Free text is cheap to generate and expensive to parse reliably downstream; a schema turns the output into something a workflow can consume without a human eyeballing format every time.
 
+How the schema is enforced matters as much as asking for it. When OpenAI launched Structured Outputs, which constrains the model so its output must match a supplied JSON schema, gpt-4o-2024-08-06 with the feature scored 100% on OpenAI's evaluation of complex schema following, while the older gpt-4-0613 scored under 40% on the same evaluation ([OpenAI, Aug 6, 2024](https://openai.com/index/introducing-structured-outputs-in-the-api/)). So some "the model ignored the format" reports are fixed by switching on schema enforcement, not by rewording the prompt. Enforcement guarantees the shape, not the content: a draft can match the schema exactly and still state the wrong refund amount, which is why the confidence flag and human review stay.
+
 ## 3. How the system works
 
 - A **system prompt** sets the assistant's role, tone, and boundaries once, persisting for the session — it's the main lever to change behavior without touching the model.
 - Each ticket's **context bundle** is deliberately narrow: the current ticket text, the booking details (dates, listing, and its cancellation policy), and a short policy excerpt — not the full interaction history. Context is a budget, not a free add-on; every extra token competes for the model's attention and costs money and latency.
-- **2-3 few-shot examples** anchor the reply format and tone, paid for in tokens.
+- **Two or three few-shot examples** (a Staylane starting choice, tuned by testing) anchor the reply format and tone, paid for in tokens.
 - The model returns **structured JSON** (draft, tone tag, confidence flag) so the ticketing tool can insert the draft without a parsing step.
 
 ```mermaid
@@ -55,4 +57,4 @@ When a rep reports a bad reply, the diagnostic pass checks this pipeline in orde
 - **Schema-validation failure rate on structured output** — tracks whether the fixed-shape contract is actually holding up in production.
 
 ---
-**Related:** `01-ai-product-foundations/choosing-the-right-intelligence-layer.md`
+**Related:** [Choosing the right intelligence layer](../01-ai-product-foundations/choosing-the-right-intelligence-layer.md) · [Data sources](../data-sources.md)
