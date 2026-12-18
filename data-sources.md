@@ -30,6 +30,7 @@ Three rules:
 | For English text, one token is about four characters or three-quarters of a word; other languages usually need more tokens for the same text | [OpenAI Help Center, "What are tokens and how to count them"](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) | Day 2 |
 | The same text translated into different languages can differ in token count by up to 15 times, across 17 tokenizers, raising cost and latency and shrinking usable context for some languages | [Petrov et al., "Language Model Tokenizers Introduce Unfairness Between Languages", NeurIPS 2023](https://arxiv.org/abs/2305.15425) | Day 2 |
 | New York City's MyCity chatbot, built on Microsoft's Azure AI services, told businesses they could take workers' tips, refuse Section 8 vouchers and go cashless, all against city law, and gave inconsistent answers to the same question | [The Markup, Mar 29, 2024](https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law) | Day 3 |
+| Zillow shut down Zillow Offers after losing about $304 million in a quarter and cut about 25% of its staff; CEO Rich Barton said the unpredictability in forecasting home prices far exceeded what Zillow anticipated | [NPR, Nov 3, 2021](https://www.npr.org/2021/11/03/1051941654/zillow-will-stop-buying-and-renovating-homes-and-cut-25-of-its-workforce) | Day 4 |
 
 ## How these numbers are used
 

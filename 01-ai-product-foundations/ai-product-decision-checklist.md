@@ -14,7 +14,7 @@ A five-part checklist, applied in sequence, each with a concrete gate — not a 
 
 | Dimension | What it checks | Applied to the host churn-risk drafter |
 |---|---|---|
-| Value | Is the pain real, frequent, and strategically worth solving — regardless of how it's solved | Host Success Managers estimate ~5+ hrs/week on this (an internal estimate); real, recurring pain |
+| Value | Is the pain real, frequent, and strategically worth solving — regardless of how it's solved | Host Success Managers spend about 5 hours a week on this (a Staylane estimate); real, recurring pain |
 | Feasibility | Can the model do this reliably, with the team and timeline available | An LLM can draft a coherent, on-brand email from structured inputs — low technical risk |
 | Data readiness | Is the data clean, current, and permissioned *today* | Host account history is solid; support-ticket tagging is inconsistent — a real gap |
 | Risk | How bad is a wrong output, and who's exposed | A bad draft reaching a large host can push them to move listings to a rival platform |
@@ -38,6 +38,7 @@ The checklist's output isn't a single score — it's a scoped decision: launch o
 
 - **Scoring one dimension while ignoring another** — a strong value case can carry a weak data-readiness problem past review if the checklist isn't applied as a gate, not an average.
 - **The review gate that makes this safe also caps the ROI** — every draft still costs Host Success time to review, so this ships as "assisted drafting," not full automation. That's a real, deliberate trade-off between a lower-risk, lower-ceiling design and a higher-risk, higher-upside one — not a limitation to quietly work around.
+- **Risk and reversibility are where the expensive failures sit.** In November 2021 Zillow shut down Zillow Offers, its business of buying homes, which depended on forecasting home prices. It had lost about $304 million in one quarter and cut about 25% of its staff. Its CEO, Rich Barton, said "the unpredictability in forecasting home prices far exceeds what we anticipated" ([NPR, Nov 3, 2021](https://www.npr.org/2021/11/03/1051941654/zillow-will-stop-buying-and-renovating-homes-and-cut-25-of-its-workforce)). Each purchase was a large commitment that couldn't be undone cheaply, the high-risk, low-reversibility mix that this checklist treats as a veto rather than a score to average away. The Staylane drafter is the opposite case: a bad draft costs a reviewer a minute, because nothing goes out unreviewed.
 - **A checklist can become theater** — if "data readiness: weak" never actually blocks a launch in practice, the framework is decorative. The gate has to be real, including the times it says no.
 
 ## 5. How I would measure success
@@ -48,4 +49,4 @@ The checklist's output isn't a single score — it's a scoped decision: launch o
 - **Qualitative Host Success feedback on trust** — whether managers would flag a wrong-feeling draft before sending, which tells you if the human-review gate is actually doing its job or just a rubber stamp.
 
 ---
-**Related:** `01-ai-product-foundations/when-not-to-use-genai.md`
+**Related:** [When not to use GenAI](when-not-to-use-genai.md) · [Choosing the right intelligence layer](choosing-the-right-intelligence-layer.md) · [Data sources](../data-sources.md)
