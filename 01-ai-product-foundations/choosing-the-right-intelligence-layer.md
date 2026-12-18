@@ -6,7 +6,7 @@
 
 ## 1. Problem
 
-Staylane's support team handles a steady flood of guest and host tickets — cancellations, refunds, check-in problems, listing questions — and "let's use AI" has become the default pitch for almost any feature involving text or judgment: routing tickets, drafting replies, flagging hosts likely to leave the platform. The pressure is real: Airbnb has said publicly that its AI agent now handles roughly a third of its North America support issues (see [data sources](../data-sources.md)), so a smaller rival like Staylane is being asked the same question. The problem is that "AI" is being used as a single word for three very different kinds of systems, each with different cost, risk, and reliability profiles. Teams skip the step of asking *which* layer actually fits the job, and default to the most generative (and most expensive, least predictable) option because it's the most visible one right now.
+Staylane's support team handles a steady flood of guest and host tickets — cancellations, refunds, check-in problems, listing questions — and "let's use AI" has become the default pitch for almost any feature involving text or judgment: routing tickets, drafting replies, flagging hosts likely to leave the platform. The pressure is real. In February 2026 Airbnb said its AI agent handles roughly a third of its North America support issues, and that it expects AI to handle more than 30% of all its support tickets within a year as it expands worldwide ([TechCrunch, Feb 13, 2026](https://techcrunch.com/2026/02/13/airbnb-says-a-third-of-its-customer-support-is-now-handled-by-ai-in-the-u-s-and-canada/)). A smaller rival like Staylane is now being asked the same question by its own leadership. The problem is that "AI" is being used as a single word for three very different kinds of systems, each with different cost, risk, and reliability profiles. Teams skip the step of asking *which* layer actually fits the job, and default to the most generative (and most expensive, least predictable) option because it's the most visible one right now.
 
 This matters because the wrong layer shows up later as a production problem: a GenAI feature deployed where a deterministic rule would have been cheaper and more auditable, or a rules engine stretched past its breaking point where a classifier was needed. Both cost the company credibility with users and with leadership.
 
@@ -25,9 +25,11 @@ The decision isn't "should we use AI" — it's "which layer of intelligence does
 | Cost and latency sensitivity | Near-zero marginal cost | Low, after training | Per-call cost and latency, compounding at scale |
 | Maintainability as rules/edge-cases grow | Degrades fast past a few dozen rules | Stable if retrained | Stable, but needs evaluation infrastructure |
 
-For Staylane's ticket routing specifically: a rules engine handles the top 5 "obvious" categories cheaply and transparently; a classifier is the right fit once there's a year of labeled ticket data and the categories are closed-set; GenAI earns its place only at the edges — drafting a reply, summarizing a long thread, or handling genuinely open-ended requests a closed taxonomy can't capture.
+For Staylane's ticket routing specifically: a rules engine handles the five or so "obvious" categories cheaply and transparently; a classifier is the right fit once there's about a year of labeled ticket data and the categories are closed-set (both figures are Staylane estimates); GenAI earns its place only at the edges — drafting a reply, summarizing a long thread, or handling genuinely open-ended requests a closed taxonomy can't capture.
 
-**Rejected approach:** routing every ticket through an LLM classifier from day one. It would have worked, but at higher cost and lower auditability than a rules + classic ML combination for a problem that's 80% closed-set.
+**Rejected approach:** routing every ticket through an LLM classifier from day one. It would have worked, but at higher cost and lower auditability than a rules + classic ML combination for a problem that's mostly closed-set (about 80% of tickets, a Staylane estimate).
+
+**Language changes the answer.** A global marketplace doesn't get its tickets in one language. Klarna's assistant, for example, works in more than 35 languages across 23 markets ([Klarna, Feb 27, 2024](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/)). Routing rules written as English keywords miss every ticket written in another language, so for Staylane the classifier, or a translation step in front of the rules, arrives sooner than it would for a single-market company.
 
 One more input belongs in this decision: context-window size. A GenAI feature that needs to read a long document or thread end-to-end (a policy doc, a multi-day escalation) can't just "read it all" — it needs a chunking or retrieval strategy once the material exceeds what fits in one call. That's a scoping decision a PM makes up front, not an engineering detail discovered during implementation.
 
@@ -64,8 +66,8 @@ Mitigation at Staylane: keep the rules engine and classifier doing the determini
 This is a decision framework, not a model — so success isn't an accuracy number, it's **fewer wrong-layer choices and faster time-to-decision**:
 
 - **North-star metric:** % of new AI feature proposals that go through the layer-selection framework before a build decision is made (vs. defaulting straight to GenAI).
-- **Supporting metrics:** average time from "feature idea" to "layer decision"; rework rate (features rebuilt on a different layer within 6 months of launch, a proxy for having picked wrong the first time).
+- **Supporting metrics:** average time from "feature idea" to "layer decision"; rework rate (features rebuilt on a different layer within 6 months of launch, a window chosen for Staylane, as a proxy for having picked wrong the first time).
 - **Guardrail metrics:** for anything touching compliance/billing, zero tolerance for a GenAI-only solution without a deterministic fallback or human checkpoint.
 
 ---
-**Related:** links to other artifacts in this repo.
+**Related:** [When not to use GenAI](when-not-to-use-genai.md) · [AI product decision checklist](ai-product-decision-checklist.md) · [Data sources](../data-sources.md)

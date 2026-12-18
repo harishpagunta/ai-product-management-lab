@@ -56,7 +56,7 @@ Every artifact answers five questions: **Problem → Product decision → How th
 
 ### Published
 
-Artifacts are listed here as they are published. Days 1 to 15 were written in October and November 2026. Days 16 to 30 were written in December 2026 and published in batches, so several share a commit date. From December 19, 2026, each day is being reworked in place with real public figures and one real case, one day at a time.
+Artifacts are listed here as they are published. Days 1 to 15 were written in October and November 2026. Days 16 to 30 were written in December 2026 and published in batches, so several share a commit date. From December 18, 2026, each day is being reworked in place, in order, with real public figures and one real case.
 
 - [`01-ai-product-foundations/choosing-the-right-intelligence-layer.md`](01-ai-product-foundations/choosing-the-right-intelligence-layer.md) — a decision framework for picking rules engines, classic ML, or GenAI for a given job, illustrated through a guest support-ticket routing scenario, grounded in the token/context-window/temperature mechanics that explain why GenAI behaves the way it does.
 - [`01-ai-product-foundations/when-not-to-use-genai.md`](01-ai-product-foundations/when-not-to-use-genai.md) — a checklist for when GenAI is technically possible but still the wrong choice, illustrated through a cancellation-policy lookup scenario contrasting search/retrieval with a GenAI chat layer.
