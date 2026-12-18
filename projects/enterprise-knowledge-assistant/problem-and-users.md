@@ -15,7 +15,7 @@ Staylane's Support and Host Success teams answer a steady stream of questions th
 
 The cost isn't abstract: inconsistent answers across reps (two reps give two different refund answers to two guests in the same situation), slower resolution (hunting across tools takes longer than solving the actual problem), and avoidable escalations when a rep can't find the authoritative answer in time.
 
-The scale of this work is public at the big marketplaces: Airbnb has said its AI agent handles roughly a third of its North America support issues, and Booking Holdings credited generative AI for a 10% year-over-year drop in customer service cost per booking while bookings grew about 10% (see [data sources](../../data-sources.md)). Staylane is smaller, so any Staylane volume in this capstone is a labelled estimate.
+The scale of this work is public at the big marketplaces. Airbnb has said its AI agent handles roughly a third of its North America support issues ([TechCrunch, Feb 13, 2026](https://techcrunch.com/2026/02/13/airbnb-says-a-third-of-its-customer-support-is-now-handled-by-ai-in-the-u-s-and-canada/)). Booking Holdings credited generative AI for a 10% year-over-year drop in customer service cost per booking while bookings grew about 10% ([PYMNTS, Feb 18, 2026](https://www.pymnts.com/earnings/2026/ai-cuts-booking-holdings-customer-service-costs-10-as-volumes-rise/)). Staylane is smaller, so any Staylane volume in this capstone is a labelled estimate.
 
 ## 2. Product decision
 
@@ -29,6 +29,8 @@ Scope V1 narrowly, by role and by job, rather than building a general-purpose "a
 | Product docs, help-center/policy docs, resolved-ticket history | Host contracts, payments and payout systems, Trust & Safety case files, internal eng chat |
 
 **Why this wedge and not Partnerships:** Support and Host Success questions are high-frequency and comparatively low-risk — mostly factual, product/policy questions with a right answer. Partnerships questions (can we lower the commission for this property manager, what did we agree with this host group) are lower-frequency but much higher-risk if the assistant is confidently wrong, and touch data (contracts, commission terms) that needs real permissioning work before any AI system should see it. Proving the assistant works on the safer, faster-feedback-loop wedge first is the point — Partnerships is a V2 candidate once trust and the permissioning model exist, not a V1 feature left out for convenience.
+
+**A public example of the same wedge:** Morgan Stanley built its internal GPT-4 assistant for one role, its financial advisors, over about 100,000 of the firm's own documents. Every use case went through an evaluation framework before it was rolled out, and over 98% of advisor teams use it ([OpenAI customer story, Morgan Stanley](https://openai.com/index/morgan-stanley/)). The pattern Staylane copies is the order of work: one role, owned documents, evals before rollout, then wider scope.
 
 **Why these knowledge sources and not others:** product docs and policy docs are structured, owned, and relatively stable — a reasonable starting point for groundedness. Ticket history is messier but valuable as precedent ("how was this handled last time"). Host contracts and payout data are excluded not because they're low-value, but because they require per-host permissioning the V1 system doesn't have yet — including them now would mean building access control as an afterthought, which is how enterprise AI assistants leak data they shouldn't.
 
