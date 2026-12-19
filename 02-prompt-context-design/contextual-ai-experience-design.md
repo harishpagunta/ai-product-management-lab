@@ -8,6 +8,8 @@
 
 Staylane support reps now have an AI assistant that drafts ticket replies with structured output — a draft, a tone tag, and a confidence flag. But reps can't tell what a draft is actually based on. That produces two bad outcomes at once: some reps accept drafts blindly because the text reads fluently, others rewrite every draft from scratch because they don't trust any of it. Neither behavior is what the feature was built for, and the gap isn't model quality — it's that nothing in the experience shows a rep what the model saw or how sure it was.
 
+The same gap has played out in public. In May 2024, after Google's AI Overviews told users that eating rocks was healthy and suggested glue to keep cheese on pizza, Google explained that the rocks answer came from satire republished on a geological software company's website, and the glue advice from forum content. Google described these as "data voids", topics with little high-quality content, and said it made "more than a dozen technical improvements", including limiting user-generated content and satire in answers ([Google, May 30, 2024](https://blog.google/products/search/ai-overviews-update-may-2024/)). The answers read just as fluently as good ones. What a reader needed was to see where each claim came from.
+
 ## 2. Product decision
 
 Three UX commitments, made deliberately rather than left to default:
@@ -44,6 +46,7 @@ The design principle underneath both branches: the rep never acts on an answer w
 ## 4. Risks and trade-offs
 
 - **Citation UI adds real engineering cost** to a feature that started as "just call the model and insert the text" — it's no longer a thin wrapper.
+- **A citation is only as good as its source.** Google's AI Overviews fixes were mostly about which sources an answer may draw on, not about the model's writing. For Staylane, that means citations should point to owned policy documents first, and a draft that can only cite an old ticket or an informal note should show as "needs review".
 - **Over-citing clutters the interface** and can train reps to stop reading citations at all, which defeats the point.
 - **A miscalibrated confidence cue is worse than no cue** — if "high confidence" doesn't reliably correlate with a correct answer, the UI actively teaches reps to over-trust.
 - **Inline placement assumes the ticket view is the right home** — if reps work across many tools, inline-only can mean the assistant simply isn't present where a rep happens to be.
@@ -55,4 +58,4 @@ The design principle underneath both branches: the rep never acts on an answer w
 - **Override rate on the confidence flag** — how often reps act against what the cue suggests, which signals whether the cue itself is calibrated correctly.
 
 ---
-**Related:** `02-prompt-context-design/prompt-vs-context.md`
+**Related:** [Prompt vs context](prompt-vs-context.md) · [Data sources](../data-sources.md)

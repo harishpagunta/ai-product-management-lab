@@ -33,6 +33,7 @@ Three rules:
 | Zillow shut down Zillow Offers after losing about $304 million in a quarter and cut about 25% of its staff; CEO Rich Barton said the unpredictability in forecasting home prices far exceeded what Zillow anticipated | [NPR, Nov 3, 2021](https://www.npr.org/2021/11/03/1051941654/zillow-will-stop-buying-and-renovating-homes-and-cut-25-of-its-workforce) | Day 4 |
 | Morgan Stanley's internal GPT-4 assistant for financial advisors works over about 100,000 firm documents; every use case went through an evaluation framework before rollout; over 98% of advisor teams use it | [OpenAI customer story, Morgan Stanley](https://openai.com/index/morgan-stanley/) (undated page, read Dec 18, 2026) | Day 5 |
 | With Structured Outputs, gpt-4o-2024-08-06 scored 100% on OpenAI's complex JSON schema following evaluation; gpt-4-0613 scored under 40% | [OpenAI, "Introducing Structured Outputs in the API", Aug 6, 2024](https://openai.com/index/introducing-structured-outputs-in-the-api/) | Day 6 |
+| Google said AI Overviews errors (eating rocks, glue on pizza) came from satire and forum content on topics with little high-quality content, and that it made more than a dozen technical improvements, including limiting user-generated content and satire | [Google, "AI Overviews: About last week", May 30, 2024](https://blog.google/products/search/ai-overviews-update-may-2024/) | Day 7 |
 
 ## How these numbers are used
 
