@@ -34,6 +34,8 @@ Three rules:
 | Morgan Stanley's internal GPT-4 assistant for financial advisors works over about 100,000 firm documents; every use case went through an evaluation framework before rollout; over 98% of advisor teams use it | [OpenAI customer story, Morgan Stanley](https://openai.com/index/morgan-stanley/) (undated page, read Dec 18, 2026) | Day 5 |
 | With Structured Outputs, gpt-4o-2024-08-06 scored 100% on OpenAI's complex JSON schema following evaluation; gpt-4-0613 scored under 40% | [OpenAI, "Introducing Structured Outputs in the API", Aug 6, 2024](https://openai.com/index/introducing-structured-outputs-in-the-api/) | Day 6 |
 | Google said AI Overviews errors (eating rocks, glue on pizza) came from satire and forum content on topics with little high-quality content, and that it made more than a dozen technical improvements, including limiting user-generated content and satire | [Google, "AI Overviews: About last week", May 30, 2024](https://blog.google/products/search/ai-overviews-update-may-2024/) | Day 7 |
+| In Anthropic's tests, top-20 retrieval failure fell from 5.7% to 3.7% with contextual embeddings (35% fewer), 2.9% adding contextual BM25 (49% fewer), and 1.9% with reranking (67% fewer) | [Anthropic, "Introducing Contextual Retrieval", Sep 19, 2024](https://anthropic.com/news/contextual-retrieval) | Day 8 |
+| DoorDash's RAG support chatbot for Dashers uses a two-tier response guardrail that reduced hallucinations by 90% and potentially severe compliance issues by 99%, with an LLM judge scoring five quality areas | [DoorDash Engineering, Sep 17, 2024](https://careersatdoordash.com/blog/large-language-modules-based-dasher-support-automation/) | Day 8 |
 
 ## How these numbers are used
 

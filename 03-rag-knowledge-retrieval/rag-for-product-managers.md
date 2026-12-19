@@ -2,7 +2,7 @@
 
 > Retrieval quality caps answer quality — chunking, search strategy, and reranking decide whether the model ever had the right information in front of it, before it generates a single word.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
@@ -17,6 +17,10 @@ Staylane's support reps have a ticket-drafting assistant (built in earlier work)
 | **Hybrid search (vector + keyword) with a reranking pass, auto-retrieved** | Catches both "what's the policy on late cancellations" (semantic) and "policy 4.2.1" (exact) queries, and reranking filters the initial candidate pool down to the one chunk that actually answers the question |
 
 Chosen: replace manual paste-in with automatic retrieval over Staylane's policy documents, using hybrid search followed by a reranking step, with the top result feeding the existing draft-plus-citation UI unchanged.
+
+**The evidence for hybrid plus reranking is published.** In Anthropic's tests of its Contextual Retrieval method, the share of queries where the right chunk was missing from the top 20 results fell from 5.7% to 3.7% with contextual embeddings alone (35% fewer failures), to 2.9% when contextual keyword search (BM25) was added (49% fewer), and to 1.9% with a reranking step on top (67% fewer) ([Anthropic, Sep 19, 2024](https://anthropic.com/news/contextual-retrieval)). Those are Anthropic's benchmark numbers, not Staylane's; the point for this decision is that each layer measurably cuts retrieval misses.
+
+**A real support product built this way:** DoorDash's support chatbot for Dashers, its delivery couriers, retrieves knowledge-base articles to ground each answer. It checks every reply with a cheap similarity test against the source articles first and sends flagged replies to an LLM evaluator, which DoorDash says reduced hallucinations by 90% and potentially severe compliance issues by 99%. An LLM judge then scores retrieval correctness, response accuracy, grammar, coherence and relevance ([DoorDash Engineering, Sep 17, 2024](https://careersatdoordash.com/blog/large-language-modules-based-dasher-support-automation/)). Retrieval correctness is the first thing it scores, which is the same order this artifact argues for.
 
 ## 3. How the system works
 
