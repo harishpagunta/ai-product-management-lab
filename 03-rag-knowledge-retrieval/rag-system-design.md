@@ -2,7 +2,7 @@
 
 > A retrieval pipeline that nails relevance but skips freshness and permissions is still an incident waiting to happen — ingestion, sync, and access control are separate systems with separate failure modes, not footnotes to search quality.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
@@ -17,6 +17,8 @@ Day 8 fixed Staylane's ticket-drafting assistant so it retrieves the right polic
 | **Permission-aware retrieval: ingestion tags as a fast first pass, plus a live ACL check against the source system before anything is returned, fail-closed by default; incremental re-index on change events with nightly full re-index as a backstop** | Catches both problems — tags narrow the candidate set cheaply, the live check catches anything the tags got wrong or missed, and fail-closed means an uncertain permission check excludes a chunk rather than risking exposure |
 
 Chosen: the third option. Ingestion tags do the cheap filtering; a query-time ACL check is the enforcement layer that's actually trusted, and it defaults to exclusion whenever it can't confirm access.
+
+This is how the large workplace assistants are built too. Microsoft's guidance for Microsoft 365 Copilot says it works "by grounding responses in the data users already have permission to access", and the first step in its deployment blueprint is to remediate oversharing before rollout ([Microsoft Learn, Copilot oversharing blueprint](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing)). The lesson for Staylane is the same: the assistant inherits whatever access mistakes already exist in the source systems, so fixing permissions there comes before switching retrieval on over new document stores.
 
 ## 3. How the system works
 
@@ -44,6 +46,7 @@ flowchart LR
 - **Latency:** a live ACL check on every query adds a round-trip to the source system, on top of the hybrid-search-plus-reranking cost Day 8 already introduced. Enough of these stack up and the assistant stops feeling instant.
 - **Tag drift:** ingestion-time permission tags are a convenience, not a source of truth — if the live check is ever skipped for speed, a rep whose access changed since the last sync can see something they shouldn't.
 - **Change-detection coverage:** incremental re-indexing only works where the source system actually emits reliable change events. Where it doesn't, freshness quietly degrades to "whenever the nightly job runs," and nobody notices until a stale answer surfaces.
+- **Permissions on each document are not enough when one answer mixes sources.** In August 2024 the security firm PromptArmor showed that an instruction posted in a public Slack channel could make Slack AI, when a user asked about an API key kept in their own private channel, show a fake "reauthenticate" link carrying that key, which sent it to the attacker on click. Slack first called it intended behavior; Salesforce then said it had deployed a patch and had no evidence of unauthorized access to customer data ([The Register, Aug 21, 2024](https://www.theregister.com/2024/08/21/slack_ai_prompt_injection/)). Every document was one the user could see, yet the answer still leaked. For Staylane, retrieved ticket text written by guests is untrusted input in the same way, and Day 20 treats it that way.
 - **Document retirement is a process gap, not an engineering one:** nothing in this design decides when a revoked or outdated document gets removed from the index — that ownership has to sit with someone, or stale documents linger indefinitely.
 
 ## 5. How I would measure success
