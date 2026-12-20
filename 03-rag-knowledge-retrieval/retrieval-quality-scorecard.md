@@ -2,7 +2,7 @@
 
 > Rep complaints are a lagging, biased signal — loud users report, quiet failures don't; a lightweight weekly scorecard on precision, recall, and groundedness makes retrieval quality visible on a schedule the team controls, not the schedule a frustrated rep sets.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
@@ -36,6 +36,8 @@ flowchart LR
     D -->|Yes| E[Route to rag-failure-modes.md\nfor category diagnosis]
     D -->|No| F[Trend tracked, no action]
 ```
+
+Groundedness gets its own line because good retrieval doesn't guarantee it. Commercial legal research tools that retrieve real case law still hallucinated 17% to 33% of the time in a Stanford study ([Magesh et al., May 2024](https://arxiv.org/abs/2405.20362)), so a high precision score alone would hide that failure. The sample size and thresholds are Staylane choices, set to what one reviewer can score in about an hour a week and tightened once Day 16's evaluation framework exists.
 
 Any metric crossing a threshold routes directly into the failure-mode taxonomy — the scorecard flags *that* something's wrong; the taxonomy is still what diagnoses *why*.
 

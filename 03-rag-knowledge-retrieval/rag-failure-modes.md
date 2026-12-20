@@ -2,7 +2,7 @@
 
 > Every RAG failure gets reported the same way — "the AI got it wrong" — but retrieval miss, ranking failure, staleness, permission leak, hallucination, and context overload have six different root causes and six different fixes; treating them as one bug is how teams burn a sprint fixing the wrong layer.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
@@ -26,8 +26,8 @@ Six failure modes, ordered by where they occur in the pipeline — diagnosis sho
 2. **Ranking failure** — the correct chunk was retrieved but buried below the top result. Root cause: the hybrid search or reranking step (Day 8).
 3. **Freshness failure** — the correct, current chunk exists, but a stale version was served instead. Root cause: sync/re-index cadence (Day 9).
 4. **Permission failure** — a chunk the requesting rep shouldn't see was retrieved or cited. Root cause: the permission filter, not retrieval quality (Day 9).
-5. **Grounded-but-wrong generation** — the right chunk was retrieved and ranked first, but the model's draft misstates or ignores what it actually says. Root cause: generation/prompt — the one failure mode this pipeline hasn't addressed yet.
-6. **Context overload** — too many marginally relevant chunks reach the model at once, diluting the signal the correct chunk should have provided. Root cause: retrieval breadth, not retrieval accuracy — "technically relevant" results crowding out the one that actually answers the question.
+5. **Grounded-but-wrong generation** — the right chunk was retrieved and ranked first, but the model's draft misstates or ignores what it actually says. Root cause: generation/prompt — the one failure mode this pipeline hasn't addressed yet. Retrieval does not make this go away: a Stanford study of commercial legal research tools built on retrieval (Lexis+ AI, Westlaw AI-Assisted Research and Ask Practical Law AI) found each one hallucinated between 17% and 33% of the time ([Magesh et al., May 2024](https://arxiv.org/abs/2405.20362)).
+6. **Context overload** — too many marginally relevant chunks reach the model at once, diluting the signal the correct chunk should have provided. Root cause: retrieval breadth, not retrieval accuracy — "technically relevant" results crowding out the one that actually answers the question. There is research behind this one: in "Lost in the Middle", models answered best when the relevant passage sat at the start or end of a long input and noticeably worse when it sat in the middle, even models built for long inputs ([Liu et al., TACL 2023](https://arxiv.org/abs/2307.03172)). Sending fewer, better-ranked chunks is the fix, not a bigger context window.
 
 ```mermaid
 flowchart TD

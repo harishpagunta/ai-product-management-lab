@@ -38,6 +38,8 @@ Three rules:
 | DoorDash's RAG support chatbot for Dashers uses a two-tier response guardrail that reduced hallucinations by 90% and potentially severe compliance issues by 99%, with an LLM judge scoring five quality areas | [DoorDash Engineering, Sep 17, 2024](https://careersatdoordash.com/blog/large-language-modules-based-dasher-support-automation/) | Day 8 |
 | Microsoft 365 Copilot grounds responses "in the data users already have permission to access"; the first pillar of Microsoft's deployment blueprint is remediating oversharing | [Microsoft Learn, Copilot oversharing blueprint](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-blueprint-oversharing) (last updated Nov 13, 2026) | Day 9 |
 | PromptArmor showed a public-channel prompt injection could make Slack AI leak an API key from a user's private channel through a link; Slack first called it intended behavior, then Salesforce deployed a patch and reported no evidence of unauthorized access | [The Register, Aug 21, 2024](https://www.theregister.com/2024/08/21/slack_ai_prompt_injection/) | Day 9 |
+| Retrieval-based legal research tools (Lexis+ AI, Westlaw AI-Assisted Research, Ask Practical Law AI) each hallucinated between 17% and 33% of the time | [Magesh et al., "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools", May 30, 2024](https://arxiv.org/abs/2405.20362) | Day 10 |
+| Language models do best when relevant information is at the start or end of a long input and significantly worse when it is in the middle, even long-context models | [Liu et al., "Lost in the Middle: How Language Models Use Long Contexts", TACL 2023](https://arxiv.org/abs/2307.03172) | Day 10 |
 
 ## How these numbers are used
 
