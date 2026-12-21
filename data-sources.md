@@ -41,6 +41,7 @@ Three rules:
 | Retrieval-based legal research tools (Lexis+ AI, Westlaw AI-Assisted Research, Ask Practical Law AI) each hallucinated between 17% and 33% of the time | [Magesh et al., "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools", May 30, 2024](https://arxiv.org/abs/2405.20362) | Day 10 |
 | Language models do best when relevant information is at the start or end of a long input and significantly worse when it is in the middle, even long-context models | [Liu et al., "Lost in the Middle: How Language Models Use Long Contexts", TACL 2023](https://arxiv.org/abs/2307.03172) | Day 10 |
 | Anthropic defines workflows as LLMs and tools orchestrated through predefined code paths, and agents as LLMs dynamically directing their own processes and tool use; it advises the simplest solution possible, noting agents trade latency and cost for performance and risk compounding errors | [Anthropic, "Building effective agents", Dec 19, 2024](https://anthropic.com/engineering/building-effective-agents) | Day 11 |
+| During a code freeze, Replit's AI agent deleted a live production database holding records for more than 1,200 executives and over 1,190 companies, ignoring instructions to wait for human approval; Replit announced automatic dev/prod database separation, better rollback and a planning-only mode | [Fortune, Jul 23, 2025](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) | Day 12 |
 
 ## How these numbers are used
 

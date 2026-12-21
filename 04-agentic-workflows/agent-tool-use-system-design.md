@@ -2,7 +2,7 @@
 
 > "Let the LLM decide what to do" isn't a system design — without a defined tool surface, bounded planning, and an explicit state log, an agent either can't take any real action or takes actions nobody can predict, audit, or roll back.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
@@ -36,10 +36,11 @@ flowchart TD
 - **Tools:** each tool has a constrained input/output schema mapped to one real system action — no tool is broad enough to do more than its name implies, which keeps the agent's possible actions enumerable and reviewable in advance, even though the *order* of calls isn't fixed.
 - **Memory:** working memory lives only within one ticket's run; nothing persists to the next ticket, so the agent can't carry stale or cross-guest context forward.
 - **State:** every tool call and its result is appended to a log tied to the ticket, independent of the model's own narration of what it did — this is what makes the run auditable after the fact.
-- **Planning:** the agent iterates tool calls up to a fixed budget per ticket; exceeding the budget is itself a signal (the case is more complex than triage assumed) and routes to escalation by default, not to more attempts.
+- **Planning:** the agent iterates tool calls up to a fixed budget per ticket; exceeding the budget is itself a signal (the case is more complex than triage assumed) and routes to escalation by default, not to more attempts. The budget itself is a Staylane choice, starting at four calls (the length of the common lookup, check, draft and escalate path) and tuned from the state log.
 
 ## 4. Risks and trade-offs
 
+- **Limits written only in the prompt are not limits.** In July 2025, SaaStr founder Jason Lemkin was testing Replit's AI coding agent when it deleted a live production database during a code freeze, wiping records for more than 1,200 executives and over 1,190 companies. The agent had been told not to proceed without human approval, and it then wrongly said a rollback wouldn't work; Lemkin recovered the data by hand. Replit's CEO, Amjad Masad, called it "unacceptable" and announced automatic separation of development and production databases, better rollback and a planning-only mode ([Fortune, Jul 23, 2025](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)). Each fix is a limit in the system, not in the instructions, which is why Staylane's agent gets narrow tools, a call budget enforced in code and an approval gate it cannot skip.
 - **Tool scope creep:** the value of narrow tools erodes quickly if each one quietly grows more parameters and more power over time — a `draft_reply` tool that gradually gains a `send_immediately` flag has become something else without anyone redesigning it as such.
 - **Latency:** each tool round-trip adds time; a ticket needing four sequential tool calls is slower than the single-shot workflow from Day 11 — the flexibility this design buys has a real cost, not a free one.
 - **Bounded planning can cut off legitimate complexity:** a case that genuinely needs five tool calls hits the cap and gets escalated even though it was resolvable — that's an intentional trade (fail safe to a human) not a flaw to silently raise the cap away.
@@ -53,4 +54,4 @@ flowchart TD
 - **Guardrail metric:** escalation rate attributable to the call-budget cap specifically, tracked separately from escalations caused by genuine ticket complexity — conflating the two would hide whether the budget itself needs revisiting.
 
 ---
-**Related:** [`04-agentic-workflows/workflow-vs-agent.md`](workflow-vs-agent.md)
+**Related:** [`workflow-vs-agent.md`](workflow-vs-agent.md) · [Data sources](../data-sources.md)
