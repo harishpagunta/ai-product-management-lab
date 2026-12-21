@@ -2,7 +2,7 @@
 
 > "Agent" is the exciting word, not the right default — the question is whether the sequence of steps is knowable in advance, and reaching for autonomy on a task that doesn't need it trades predictability for a capability nobody asked for.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
@@ -17,6 +17,8 @@ Staylane wants the ticket-drafting assistant (Days 6-10) to go further than draf
 | **Agent** (the LLM decides at runtime which tools to call, in what order, based on open-ended reasoning about the ticket) | Overkill for a narrow, repeatable, low-variance task — dynamic planning adds unpredictability and failure surface without adding capability this task actually needs |
 
 Chosen: a fixed workflow with LLM-powered steps, not an agent. The reasoning generalizes past this one feature: reserve "agent" for tasks where the *path itself* can't be fixed in advance, not for every task that happens to use an LLM somewhere inside it.
+
+This matches how the model builders describe it. Anthropic defines workflows as "systems where LLMs and tools are orchestrated through predefined code paths" and agents as systems where "LLMs dynamically direct their own processes and tool usage". Its advice is "finding the simplest solution possible, and only increasing complexity when needed", because "agentic systems often trade latency and cost for better task performance" and their autonomy brings "the potential for compounding errors" ([Anthropic, Building effective agents, Dec 19, 2024](https://anthropic.com/engineering/building-effective-agents)). Staylane's credit case gains nothing from that trade, so the workflow wins.
 
 ## 3. How the system works
 
@@ -45,4 +47,4 @@ For Staylane's credit-eligibility case: the sequence — classify ticket type, e
 - **Guardrail metric:** rate of tickets that fall outside the fixed sequence's assumptions (e.g., a credit request that doesn't cleanly classify) — a high rate means the task's real shape doesn't match "fixed sequence" anymore, and the design question should be revisited, not patched around.
 
 ---
-**Related:** [`03-rag-knowledge-retrieval/rag-failure-modes.md`](../03-rag-knowledge-retrieval/rag-failure-modes.md)
+**Related:** [`agent-tool-use-system-design.md`](agent-tool-use-system-design.md) · [`03-rag-knowledge-retrieval/rag-failure-modes.md`](../03-rag-knowledge-retrieval/rag-failure-modes.md) · [Data sources](../data-sources.md)

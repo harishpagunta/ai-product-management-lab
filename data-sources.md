@@ -40,6 +40,7 @@ Three rules:
 | PromptArmor showed a public-channel prompt injection could make Slack AI leak an API key from a user's private channel through a link; Slack first called it intended behavior, then Salesforce deployed a patch and reported no evidence of unauthorized access | [The Register, Aug 21, 2024](https://www.theregister.com/2024/08/21/slack_ai_prompt_injection/) | Day 9 |
 | Retrieval-based legal research tools (Lexis+ AI, Westlaw AI-Assisted Research, Ask Practical Law AI) each hallucinated between 17% and 33% of the time | [Magesh et al., "Hallucination-Free? Assessing the Reliability of Leading AI Legal Research Tools", May 30, 2024](https://arxiv.org/abs/2405.20362) | Day 10 |
 | Language models do best when relevant information is at the start or end of a long input and significantly worse when it is in the middle, even long-context models | [Liu et al., "Lost in the Middle: How Language Models Use Long Contexts", TACL 2023](https://arxiv.org/abs/2307.03172) | Day 10 |
+| Anthropic defines workflows as LLMs and tools orchestrated through predefined code paths, and agents as LLMs dynamically directing their own processes and tool use; it advises the simplest solution possible, noting agents trade latency and cost for performance and risk compounding errors | [Anthropic, "Building effective agents", Dec 19, 2024](https://anthropic.com/engineering/building-effective-agents) | Day 11 |
 
 ## How these numbers are used
 
