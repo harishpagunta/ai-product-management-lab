@@ -2,7 +2,7 @@
 
 > An agent design that only specifies the happy path isn't finished — the real test is what happens when a tool call times out halfway through a side effect, and "retry everything" or "retry nothing" are both wrong answers applied to every tool.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
@@ -23,7 +23,7 @@ flowchart TD
     A[Tool call] --> B{Succeeded?}
     B -->|Yes| C[Continue / append to state log]
     B -->|No| D{Is this tool read-only,\nor does it have an\nidempotency key?}
-    D -->|Yes| E[Retry with backoff,\nup to a fixed limit]
+    D -->|Yes| E[Retry with backoff and jitter,\nup to a fixed limit]
     E --> F{Succeeded now?}
     F -->|Yes| C
     F -->|No| G[Escalate to human - no further retry]
@@ -33,7 +33,8 @@ flowchart TD
     H -->|Yes, compensation isn't confidently automatable| J[Flag for manual reconciliation]
 ```
 
-- **Retries are tool-specific, not blanket.** A lookup can be retried freely because repeating it has no side effect. A side-effecting tool is only retried if it carries an idempotency key the backend can use to recognize "this is the same request I already processed" — without that guarantee, a retry risks a duplicate credit or a duplicate escalation ticket, which is worse than the original failure.
+- **Retries are tool-specific, not blanket.** A lookup can be retried freely because repeating it has no side effect. A side-effecting tool is only retried if it carries an idempotency key the backend can use to recognize "this is the same request I already processed" — without that guarantee, a retry risks a duplicate credit or a duplicate escalation ticket, which is worse than the original failure. Payments companies solved this years ago. Stripe's engineering blog explains that when a connection drops after the server has acted, the client can't tell whether the request worked, and that for a charge, calling it twice "would lead to the customer being double-charged". Its fix is an `Idempotency-Key` header: the client sends the same key on every retry, and the server returns the stored result instead of charging again ([Stripe, Feb 22, 2017](https://stripe.com/blog/idempotency)). Staylane's credit and escalation tools copy that pattern directly.
+- **Retries back off and spread out.** Each retry waits longer than the last, and a small random delay (jitter) keeps many runs from retrying at the same moment, the same advice Stripe gives so a struggling service gets room to recover ([Stripe, Feb 22, 2017](https://stripe.com/blog/idempotency)). The retry limit itself is a Staylane choice, starting at three.
 - **Permissioning is per-call, not per-agent.** Each tool's credential is scoped to exactly what that tool needs to do — this limits the damage of any single misfiring or misused call, independent of whether the failure was the agent's reasoning or the tool's own bug.
 - **Partial failure gets a decision, not silence.** If one step of a multi-step action succeeds and a later step fails, the system either runs a safe compensating step or explicitly flags the case for a human to reconcile — it never just stops and leaves the record in an ambiguous state.
 
@@ -51,4 +52,4 @@ flowchart TD
 - **Guardrail metric:** escalation rate attributable specifically to tool failure, tracked separately from escalation due to genuine ticket complexity (same separation introduced in Day 12) — a rising failure-driven rate is a reliability regression, not a triage-design problem, and should be routed to the team that owns the failing tool's integration.
 
 ---
-**Related:** [`04-agentic-workflows/agent-tool-use-system-design.md`](agent-tool-use-system-design.md)
+**Related:** [`agent-tool-use-system-design.md`](agent-tool-use-system-design.md) · [`human-approval-patterns.md`](human-approval-patterns.md) · [Data sources](../data-sources.md)
