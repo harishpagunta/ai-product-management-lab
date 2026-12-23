@@ -2,7 +2,7 @@
 
 > Week 3 built a ticket-triage agent because it took real actions — but the knowledge assistant's V1 explicitly doesn't: "a human decides and acts" was decided on Day 5, and applying the agent framework honestly here means confirming both V1 jobs are workflows, not agents, and getting the Week 3 complexity that comes with real actions for free until V1 actually needs it.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../../data-sources.md).*
 
 Third artifact in the capstone. Builds on [`problem-and-users.md`](problem-and-users.md)'s explicit V1 boundary — "no autonomous actions... human decides and acts" — and [`rag-strategy.md`](rag-strategy.md)'s retrieval design, applying Week 3's workflow/agent/tool/recovery/approval frameworks to confirm what V1 actually needs, not what Week 3's ticket-triage agent happened to need.
 
@@ -19,7 +19,7 @@ Apply the Day 11 test — *is the full step sequence knowable in advance?* — t
 | **Cited Q&A** (retrieve → cite → answer) | Yes — fixed sequence, no path choice | **Workflow** |
 | **Account summary + recommendation** | Yes — the three sources to check are fixed, and the recommendation is chosen from a small, fixed set (e.g., *schedule a call*, *escalate to HSM lead*, *send a proactive update*, *no action needed*), not an open-ended action space | **Workflow** |
 
-Chosen: both V1 jobs are workflows with LLM-powered steps (summarization, classification into the fixed recommendation set) — not agents. This isn't a compromise; it's what Day 5's "recommend, don't act" decision actually implies once the Day 11 test is applied honestly. Agent-style dynamic tool choice stays deferred to a hypothetical V2 that takes real actions — it isn't needed, and isn't built, now.
+Chosen: both V1 jobs are workflows with LLM-powered steps (summarization, classification into the fixed recommendation set) — not agents. This isn't a compromise; it's what Day 5's "recommend, don't act" decision actually implies once the Day 11 test is applied honestly. Agent-style dynamic tool choice stays deferred to a hypothetical V2 that takes real actions — it isn't needed, and isn't built, now. This follows Anthropic's published advice to find "the simplest solution possible, and only [increase] complexity when needed", since agents "trade latency and cost for better task performance" ([Anthropic, Building effective agents, Dec 19, 2024](https://anthropic.com/engineering/building-effective-agents)). Neither V1 job needs that trade.
 
 ## 3. How the system works
 
