@@ -2,7 +2,7 @@
 
 > Generic scores like "helpfulness 4/5" measure what's easy to measure, not what actually breaks — useful evals start from reading real failures, turn each recurring failure into a pass/fail check, and run those checks before a change ships, not a week after.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 ## 1. Problem
 
@@ -20,11 +20,13 @@ Day 10's weekly scorecard gave Staylane's support-ticket-drafting assistant its 
 | Human review of every draft before each release | Accurate, but doesn't scale, and ties every prompt change to a reviewer's calendar — the team stops making small improvements |
 | **Error-analysis-first framework: read real failures, turn each recurring failure mode into a binary pass/fail check, run the checks offline on a versioned test set before every change and online on sampled production traffic after** | Measures what actually goes wrong for Staylane, gives a release gate, and keeps humans where judgment is needed instead of everywhere |
 
+This is the path a real team took. Hamel Husain describes how Rechat's assistant, Lucy, improved quickly with prompt engineering until "as Lucy's surface area expanded, the performance of the AI plateaued", and fixing one failure kept surfacing another, a "game of whack-a-mole". The way out was three levels of evaluation: unit tests, model and human evaluation of real traces, and A/B tests, each costlier than the last, plus the rule that "you must remove all friction from the process of looking at data" ([Hamel Husain, Your AI Product Needs Evals, Mar 29, 2024](https://hamel.dev/blog/posts/evals/)). Staylane's code checks, calibrated judge and online evals map onto those three levels.
+
 Chosen: the third option. It absorbs the Day 10 scorecard rather than replacing it — the golden query set becomes the seed of the offline test set, the three retrieval metrics become three of the checks, and the weekly sample becomes the online layer.
 
 ## 3. How the system works
 
-**Step 1 — Error analysis.** A reviewer reads about 100 real drafts and writes a short free-text note on anything wrong with each one, without a rubric. The notes are then grouped into categories. The categories decide what gets measured — not a list chosen in advance. Illustratively, Staylane's grouping surfaces five recurring failures: an old cancellation policy version cited, right policy but wrong refund or credit tier applied, the guest's actual question left unanswered, tone that reads as dismissive to an upset guest, and malformed structured output (the Day 6 schema).
+**Step 1 — Error analysis.** A reviewer reads about 100 real drafts (a Staylane starting sample, enough for recurring failures to show up more than once, then extended until new notes stop producing new categories) and writes a short free-text note on anything wrong with each one, without a rubric. The notes are then grouped into categories. The categories decide what gets measured — not a list chosen in advance. Illustratively, Staylane's grouping surfaces five recurring failures: an old cancellation policy version cited, right policy but wrong refund or credit tier applied, the guest's actual question left unanswered, tone that reads as dismissive to an upset guest, and malformed structured output (the Day 6 schema).
 
 **Step 2 — One binary check per failure mode.** Each category becomes a pass/fail check with a written definition and a few examples of each outcome. Binary on purpose: Day 10 already showed two reviewers drifting apart on a scale, and "did it apply the right credit tier, yes or no" is far easier to agree on than "rate policy correctness 1-5."
 
@@ -38,7 +40,7 @@ Chosen: the third option. It absorbs the Day 10 scorecard rather than replacing 
 | Tone is appropriate for the guest's stated frustration | Human | Dismissive tone |
 | Draft reveals nothing from a source the requester can't see | Code + human audit | Permission leak (Day 9) |
 
-Code checks come first wherever the rule is mechanical — they're cheap, fast, and never drift. An LLM judge is used only after it's calibrated: the same items are labelled by a human and by the judge, agreement is measured, and the judge is re-checked whenever its prompt or model changes. Tone stays human until a judge earns its way in.
+Code checks come first wherever the rule is mechanical — they're cheap, fast, and never drift. An LLM judge is used only after it's calibrated: the same items are labelled by a human and by the judge, agreement is measured, and the judge is re-checked whenever its prompt or model changes. Husain adds that raw agreement can mislead when most items pass, so the judge's precision and recall on failures are tracked separately ([Hamel Husain, Mar 29, 2024](https://hamel.dev/blog/posts/evals/)). Tone stays human until a judge earns its way in.
 
 **Step 3 — Offline test set as a release gate.** A versioned set built from four sources: the Day 10 golden queries, every failure found in error analysis, every production incident (each becomes a permanent regression case), and a deliberate slice of permission-sensitive queries where the correct behavior is to withhold. Every prompt, model, or retrieval change runs against it. **Critical checks** (permission leak, credit tier) allow zero regressions; the rest allow a small, written tolerance.
 
