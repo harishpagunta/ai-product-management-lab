@@ -47,6 +47,7 @@ Three rules:
 | Rechat's assistant Lucy plateaued as its scope grew, with fixes surfacing new failures; the remedy was three levels of evaluation (unit tests, model and human evaluation, A/B tests), constant reading of real data, and LLM judges aligned to human labels with precision and recall tracked under class imbalance | [Hamel Husain, "Your AI Product Needs Evals", Mar 29, 2024](https://hamel.dev/blog/posts/evals/) | Day 16 |
 | Strong LLM judges such as GPT-4 reach over 80% agreement with human preferences, the same level as agreement between humans, with position, verbosity and self-enhancement biases | [Zheng et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 2023](https://arxiv.org/abs/2306.05685) | Day 17 |
 | OpenAI rolled back an April 2025 GPT-4o update for sycophancy; offline evals weren't broad or deep enough to catch it, A/B tests looked positive, expert testers' sense that it felt off was overruled, and rollback took about 24 hours | [OpenAI, "Expanding on what we missed with sycophancy", May 2025](https://openai.com/index/expanding-on-sycophancy/) | Day 17, Day 30 |
+| In τ-bench, state-of-the-art function-calling agents such as gpt-4o succeeded on fewer than 50% of tasks, and pass^8 (reliability across repeated trials) was under 25% in retail | [Yao et al., "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains", Jun 17, 2024](https://arxiv.org/abs/2406.12045) | Day 18 |
 
 ## How these numbers are used
 
