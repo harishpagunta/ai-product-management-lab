@@ -2,7 +2,7 @@
 
 > Day 16 said "build a test set and calibrate the judge" — but a test set made only of easy production traffic passes everything, and a judge measured on raw agreement looks 95% accurate while missing most real failures. Both need to be designed, not assumed.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md). The 95%, 97%, 92%, 8% and 20% figures below are illustrative arithmetic, not measurements.*
 
 ## 1. Problem
 
@@ -10,6 +10,8 @@ Day 16 gave Staylane's support-ticket-drafting assistant an evaluation framework
 
 - **The test set.** The first instinct is to sample a few hundred recent drafts. But most production traffic is easy — routine policy questions that almost always pass. A set built that way gives a reassuring 97% pass rate and contains almost none of the cases that actually break.
 - **The judge.** "Calibrate it against humans" is easy to say. If only 8% of drafts fail a check, a judge that says "pass" to everything already agrees with humans 92% of the time — and catches nothing.
+
+A public case shows how a test set can miss the failure that matters. In April 2025 OpenAI rolled out a GPT-4o update to ChatGPT and began rolling it back three days later because the model had become sycophantic. OpenAI wrote that its offline evals "weren't broad or deep enough to catch sycophantic behavior", that A/B tests suggested the users who tried it liked it, and that it overruled expert testers who said the model "felt" slightly off, which it later called "the wrong call". The fixes included adding sycophancy evals and committing to block launches on qualitative signals even when metrics look good ([OpenAI, Expanding on what we missed with sycophancy, May 2025](https://openai.com/index/expanding-on-sycophancy/)). The failure had no slice in the test set, so nothing in the set could fail.
 
 ## 2. Product decision
 
@@ -29,11 +31,11 @@ Chosen: the third option, with a deliberately small starting size — a few hund
 |---|---|---|
 | Routine traffic | Stratified sample of real drafts across ticket categories | Guards against regressions on the bread-and-butter cases |
 | Known failures | Every case from Day 16's error analysis and every production incident | Each failure, once found, must never quietly come back |
-| Edge cases | Hand-written: multi-issue tickets, angry guests, policy questions with two valid versions (say, the listing's cancellation policy and a local rule), tickets in mixed languages | The cases most likely to break and least likely to appear in a small random sample |
+| Edge cases | Hand-written: multi-issue tickets, angry guests pushing the assistant to agree with them, policy questions with two valid versions (say, the listing's cancellation policy and a local rule), tickets in mixed languages | The cases most likely to break and least likely to appear in a small random sample |
 | Permission-sensitive | Queries that would require Trust & Safety or Legal documents (Day 9) | The correct answer is to withhold — this slice tests the refusal, not the answer |
 | Synthetic top-up | Model-generated variants of thin slices, reviewed by a human before entry | Fills gaps without letting unreviewed synthetic data define "correct" |
 
-**A public head start.** Before Staylane has much labelled traffic of its own, two public datasets help. Bitext's hospitality and travel support sets (25,000 and 31,658 synthetic question-and-answer pairs across common intents such as cancelling a trip) add wording variety, but they are synthetic, so they go in the reviewed synthetic slice, never the routine slice. The hotel booking demand dataset (119,390 real bookings from a resort hotel and a city hotel in Portugal, 2015 to 2017) grounds edge cases in realistic bookings: about 28% of the resort hotel's bookings and 42% of the city hotel's were cancelled. Sources and licences are in [data sources](../data-sources.md).
+**A public head start.** Before Staylane has much labelled traffic of its own, two public datasets help. Bitext's hospitality and travel support sets (25,000 and 31,658 synthetic question-and-answer pairs across common intents such as cancelling a trip) add wording variety, but they are synthetic, so they go in the reviewed synthetic slice, never the routine slice. The hotel booking demand dataset (119,390 real bookings from a resort hotel and a city hotel in Portugal, 2015 to 2017) grounds edge cases in realistic bookings: 27.8% of the resort hotel's bookings and 41.7% of the city hotel's were cancelled. Sources and licences are in [data sources](../data-sources.md).
 
 **Labelling.** Two reviewers label each case against Day 16's written check definitions without seeing each other's labels. Disagreements go to a third person, and every disagreement is a prompt to tighten the check's definition — if two careful people can't agree, the check isn't specified well enough to automate.
 
@@ -49,7 +51,7 @@ flowchart LR
     E -->|No| G[Check stays human-scored]
 ```
 
-Two numbers are reported for every judge, never one blended accuracy figure: **of the drafts humans marked as failing, how many did the judge also fail**, and **of the drafts humans marked as passing, how many did the judge also pass**. The first protects against a judge that waves failures through; the second protects against a judge so strict it blocks good changes. The judge prompt asks for a short reason before the verdict so reviewers can audit disagreements, and the held-out split is never used to tune the prompt — once it is, the numbers stop meaning anything.
+Two numbers are reported for every judge, never one blended accuracy figure: **of the drafts humans marked as failing, how many did the judge also fail**, and **of the drafts humans marked as passing, how many did the judge also pass**. The first protects against a judge that waves failures through; the second protects against a judge so strict it blocks good changes. Research supports using judges this way, with care: in the MT-Bench study, strong LLM judges such as GPT-4 matched human preferences over 80% of the time, about the same rate at which humans agree with each other, but showed position, verbosity and self-enhancement biases ([Zheng et al., NeurIPS 2023](https://arxiv.org/abs/2306.05685)). Staylane's judge prompts randomize the order of anything compared and never grade the model that wrote the draft with that same model unchecked. The judge prompt asks for a short reason before the verdict so reviewers can audit disagreements, and the held-out split is never used to tune the prompt — once it is, the numbers stop meaning anything.
 
 **Keeping it honest over time.** The set is versioned. New production incidents add cases; quarterly, a fresh routine sample replaces part of the old one so the set tracks how traffic actually changes. Any change to the judge's prompt or underlying model triggers a re-run on the held-out split before the judge is trusted again.
 
