@@ -2,13 +2,17 @@
 
 > The knowledge assistant's two V1 jobs fail in different ways — a cited answer fails by being wrong or unsupported, an account summary fails by leaving out what matters or recommending the wrong next step — so they get separate checks, separate test sets, and a pilot built to find failures before launch, not after.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../../data-sources.md).*
 
 Fourth artifact in the capstone. Applies Days 16-18's evaluation framework to the scope set in [`problem-and-users.md`](problem-and-users.md), the retrieval design in [`rag-strategy.md`](rag-strategy.md), and the workflow design in [`agent-tool-design.md`](agent-tool-design.md).
 
 ## 1. Problem
 
 Problem-and-users.md left V1's success metrics explicitly "to be refined once evaluation design lands." The RAG strategy said both jobs should be scored separately. But neither said *what* gets checked, *what data* it gets checked against, or *what bar* the assistant has to clear before Support and Host Success teams rely on it. Without that, the launch decision becomes a demo-driven judgment call — and a few impressive answers in a demo say nothing about the account summary that quietly omits an open escalation.
+
+The cost of skipping this is on public record. New York City's MyCity chatbot, built on Microsoft's Azure AI services, told business owners that landlords "do not need to accept" tenants with Section 8 vouchers, that they could take a cut of workers' tips, and that they could go cash-free, all wrong under city law. It also "doesn't return the same responses to queries every time": all ten Markup staff who asked the voucher question got "no", though it once told a reporter "yes". The Markup reported no case of the bot saying it didn't know ([The Markup, Mar 29, 2024](https://themarkup.org/news/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law)). Staylane's plan below checks for exactly these failures: answers against the actual policy, repeat runs of the same question, and credit for "I couldn't find this".
+
+The opposite example is Morgan Stanley's advisor assistant, which ran an evaluation framework to "test every AI use case before deployment", with advisors and prompt engineers grading responses for accuracy and coherence ([OpenAI customer story, Morgan Stanley](https://openai.com/index/morgan-stanley/)).
 
 ## 2. Product decision
 
@@ -22,7 +26,7 @@ Chosen: the third option. The checks below are a starting hypothesis — pilot e
 
 ## 3. How the system works
 
-**Step 1 — Shadow pilot.** A small group of support reps and HSMs uses the assistant alongside their normal tools for two weeks, without relying on its output. Every answer and summary is logged. A reviewer runs Day 16's error analysis on a sample from each job separately.
+**Step 1 — Shadow pilot.** A small group of support reps and HSMs uses the assistant alongside their normal tools for two weeks (a Staylane choice), without relying on its output. Every answer and summary is logged. A reviewer runs Day 16's error analysis on a sample from each job separately.
 
 **Step 2 — Starting checks per job.**
 
@@ -32,6 +36,7 @@ Chosen: the third option. The checks below are a starting hypothesis — pilot e
 | 1 | Answer's claims are supported by the cited passage | Calibrated judge |
 | 1 | Answers the question that was actually asked | Calibrated judge |
 | 1 | Says "I couldn't find this" when no source supports an answer, instead of guessing | Code (on no-answer cases) + judge |
+| 1 | Gives the same answer when the same policy question is asked five times | Code, repeat runs (Day 18) |
 | 2 — Account summary | Includes every open escalation and any release that affected the host in the window | Code, against the source records |
 | 2 | Recommended next step is one of the fixed options, or "none fit, use judgment" | Code |
 | 2 | Recommendation is consistent with the evidence in the summary | Human (judge only once calibrated) |
