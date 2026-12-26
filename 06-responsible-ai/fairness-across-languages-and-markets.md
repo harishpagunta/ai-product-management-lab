@@ -2,7 +2,7 @@
 
 > A global pass rate can look healthy while the product quietly works worse for guests who write in Portuguese or book in markets with their own refund rules. For a global marketplace, fairness starts with a plain question: does every language and market we launch in get the same quality of service, and how would we know?
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 Third artifact in the responsible AI area. Follows the guardrails in [`enterprise-ai-guardrails.md`](enterprise-ai-guardrails.md) (Day 20) and the red-team round in [`red-teaming-enterprise-ai.md`](red-teaming-enterprise-ai.md) (Day 21).
 
@@ -10,7 +10,7 @@ Third artifact in the responsible AI area. Follows the guardrails in [`enterpris
 
 Staylane's drafting assistant passes its Day 16 release gate comfortably, and the triage agent passes its Day 18 scenario suite. Both numbers are blended across all tickets, and most tickets in the test set are in English.
 
-When the pilot logs are split by language and by the market the booking was made in, a different picture shows up (illustrative figures):
+When the pilot logs are split by language and by the market the booking was made in, a different picture shows up. These Staylane findings are illustrative, not real logs:
 
 - Drafts for Portuguese and Turkish tickets pass the policy-claim check noticeably less often than English drafts. The judge was calibrated on English examples only.
 - Day 20's injection classifier flags non-English guest messages about three times as often as English ones. Each flag drops the ticket into draft-only mode, so those guests wait longer for help they're entitled to.
@@ -19,6 +19,10 @@ When the pilot logs are split by language and by the market the booking was made
 - The $15 credit limit was written in US dollars. In other currencies the agent converts the amount itself, sometimes wrongly.
 
 None of these show up in the blended score. Each one means a guest gets slower or worse service because of the language they wrote in or the country they booked from.
+
+The classifier problem has a close real-world match. Stanford researchers ran seven widely used AI-text detectors on 91 TOEFL essays written by non-native English speakers and on essays by US eighth graders. The detectors were near-perfect on the eighth-grade essays but labelled the TOEFL essays AI-generated at an average false-positive rate of 61.22%: all seven flagged 18 of the 91, and at least one flagged 89 (97.80%) ([Liang et al., "GPT detectors are biased against non-native English writers", 2023](https://arxiv.org/abs/2304.02819)). A filter tuned on one kind of writing can treat everyone else's normal writing as suspicious.
+
+Cost differs by language too. The same text can take up to 15 times more tokens in some languages than others ([Petrov et al., NeurIPS 2023](https://arxiv.org/abs/2305.15425)), so non-English tickets cost more per draft and leave less room for policy text in the context window, as Day 2 explains.
 
 ## 2. Product decision
 
@@ -45,6 +49,7 @@ Chosen: per-slice measurement with a gap rule. Where a slice can't meet the bar 
 | Policy correctness | Does the draft quote the policy that applies in this market? |
 | Credit outcomes (triage agent) | Are credits approved at different rates, and does the market's policy explain the difference? |
 | Time to first draft | Are some guests waiting longer? |
+| Tokens and cost per draft | Does this language cost more or leave less room for policy text? |
 
 **The gap rule.** A release is blocked if any launched slice falls more than a set number of points below the overall rate on a release-blocking check. A slice with too few cases to measure is reported as "not measured", never as "passing". Differences that policy explains, such as a market that allows larger refunds, are expected. Unexplained differences are treated as bugs.
 
