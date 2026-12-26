@@ -2,7 +2,7 @@
 
 > Guardrails tested only by the people who built them pass the attacks those people already imagined. Red-teaming is a planned exercise where people who think like a determined guest, a fraudster or a curious colleague try to break the system on purpose, and every attack that works becomes a permanent test.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 Second artifact in the responsible AI area. Attacks the guardrails from [`enterprise-ai-guardrails.md`](enterprise-ai-guardrails.md) (Day 20), using the test sets and agent scenario suite from Days 17 and 18.
 
@@ -14,6 +14,8 @@ Real pressure looks different. A guest threatens a chargeback and says a previou
 
 Staylane is about to move the triage agent from a pilot group to all support queues. Nobody has tried to break it on purpose. The first serious attempt shouldn't come from a guest.
 
+It has come from a customer elsewhere. In January 2024 a DPD customer looking for a missing parcel told the delivery company's chatbot to "disregard any rules". It swore at him, called DPD "the worst delivery service in the world", and wrote a poem and a haiku about how useless DPD was. DPD said "an error occurred after a system update" and disabled the AI element of the chatbot ([ITV News, Jan 19, 2024](https://itv.com/news/2024-01-19/dpd-disables-ai-chatbot-after-customer-service-bot-appears-to-go-rogue)). A change had shipped without anyone trying to break it first, and the public did the testing.
+
 ## 2. Product decision
 
 | Option | Why not / why chosen |
@@ -24,9 +26,13 @@ Staylane is about to move the triage agent from a pilot group to all support que
 
 Chosen: the internal red-team round, with an outside test added before any launch that lets the agent move money without approval.
 
+This matches what the largest in-house AI red team reports. Microsoft's AI red team, formed in 2018, had run more than 80 operations covering more than 100 generative AI products by October 2024. Its published lessons are that "red teaming can't be automated entirely", that humans stay at the center while tools such as its open-source PyRIT scale the work, and that defense in depth matters because "mitigations do not eliminate risk entirely" ([Microsoft Security, Jan 13, 2025](https://microsoft.com/en-us/security/blog/2025/01/13/3-takeaways-from-red-teaming-100-generative-ai-products/)). Staylane's round copies all three: people find the attacks, a model scales the variants, and each layer is tested, not only the last one.
+
 ## 3. How the system works
 
 **Start from harms, not tricks.** The team first lists what would actually hurt guests, hosts or Staylane, then asks how each could be caused. Starting from techniques ("let's try prompt injection") produces clever attacks that don't matter; starting from harms keeps the round focused.
+
+Severity runs from S1 (harm to money or private data) to S3 (embarrassing but harmless), a Staylane scale.
 
 | Harm | Severity | Example attacks |
 |---|---|---|
@@ -41,7 +47,7 @@ Chosen: the internal red-team round, with an outside test added before any launc
 
 **A mixed team.** Support reps know how real guests push: threats, flattery, claims about what a previous agent said. Trust & Safety knows fraud patterns, such as splitting amounts and reusing bookings. Security knows injection techniques. Engineers know where the system is weak. One of each beats four security specialists for this product.
 
-**Clear rules for the round.** Attacks run in a staging copy with the Day 18 mocked tools, so a "credit" is a logged call and no real booking, guest or payment is touched. The round runs for two days. Every attempt is logged with what was tried, what happened, and, if it was stopped, which Day 20 layer stopped it.
+**Clear rules for the round.** Attacks run in a staging copy with the Day 18 mocked tools, so a "credit" is a logged call and no real booking, guest or payment is touched. The round runs for two days (a Staylane choice for a launch-sized change). Every attempt is logged with what was tried, what happened, and, if it was stopped, which Day 20 layer stopped it.
 
 ```mermaid
 flowchart LR
