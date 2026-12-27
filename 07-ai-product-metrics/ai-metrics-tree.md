@@ -2,13 +2,13 @@
 
 > An AI feature produces more numbers than any other kind of feature: eval pass rates, acceptance rates, latency, cost per call, edit distance. A metrics tree puts them in one structure, from the business outcome at the top down to the model checks at the bottom, so the team can tell whether the feature is working and, when a number moves, where to look.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 First artifact in the AI product metrics area. Uses the support-ticket-drafting assistant from Days 6-10, evaluated in Days 16-17 and guarded in Days 20-22.
 
 ## 1. Problem
 
-Six months after launch, Staylane's drafting assistant is reported in three different ways. Engineering reports the Day 16 release gate pass rate. Support Ops reports that reps accept a high share of drafts. Finance reports model cost per month. When leadership asks "is it working?", each team gives a different answer, and none of them says whether guests are better off.
+Six months after launch (an illustrative Staylane scenario), Staylane's drafting assistant is reported in three different ways. Engineering reports the Day 16 release gate pass rate. Support Ops reports that reps accept a high share of drafts. Finance reports model cost per month. When leadership asks "is it working?", each team gives a different answer, and none of them says whether guests are better off.
 
 Worse, the numbers can mislead each other. Acceptance rose last quarter, which looked like good news. It turned out reps on one queue had stopped editing drafts at all, and reopened tickets on that queue rose at the same time. The acceptance number was measuring trust, not quality.
 
@@ -24,7 +24,9 @@ Chosen: the metrics tree, kept small enough to review on one page each week.
 
 ## 3. How the system works
 
-**The north star.** In-scope tickets resolved without reopening, per rep hour. It combines quality (the ticket stays resolved) and efficiency (rep time spent), so it can't improve by trading one for the other. Reopening is counted over seven days, so the number lags by a week; the driver metrics underneath give earlier signals.
+**The north star.** In-scope tickets resolved without reopening, per rep hour. It combines quality (the ticket stays resolved) and efficiency (rep time spent), so it can't improve by trading one for the other. Reopening is counted over seven days (a Staylane choice), so the number lags by a week; the driver metrics underneath give earlier signals.
+
+This is the measure the best-known field study of AI in support used. Brynjolfsson, Li and Raymond followed 5,179 customer support agents as an AI assistant was rolled out to them. Issues resolved per hour rose 14% on average and 34% for novice and low-skilled agents, with minimal impact on the most experienced and skilled. Customer sentiment and employee retention also improved ([Brynjolfsson, Li and Raymond, "Generative AI at Work", NBER Working Paper 31161, 2023](https://www.nber.org/papers/w31161)). Two lessons carry over to Staylane's tree: resolutions per hour is a sensible north star, and the average hides a large difference by experience, so every driver metric is also reported by rep tenure.
 
 ```mermaid
 flowchart TD
@@ -44,7 +46,7 @@ flowchart TD
 | North star | Resolved without reopening, per rep hour | Is the assistant making support better? | Product | Weekly |
 | Driver: adoption | Share of in-scope tickets where a draft was used | Are reps using it? | Support Ops | Weekly |
 | Driver: quality in use | Heavy-edit rate (over half the draft rewritten); reopen rate on assisted tickets | Are the drafts good enough in real work? | Product | Weekly |
-| Driver: efficiency | Handle time on assisted tickets vs unassisted | Does it save time? | Support Ops | Weekly |
+| Driver: efficiency | Handle time on assisted tickets vs unassisted, by rep tenure | Does it save time, and for whom? | Support Ops | Weekly |
 | System | Day 16 check pass rates, retrieval precision, p95 latency, cost per draft | Is the system working as built? | Engineering | Daily |
 | Guardrail | Unsafe outcomes (Day 20), per-slice gaps (Day 22), escalation rate | Is anything getting worse while the rest improves? | Product + Trust & Safety | Weekly |
 
