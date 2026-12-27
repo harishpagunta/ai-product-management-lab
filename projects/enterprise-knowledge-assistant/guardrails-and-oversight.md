@@ -2,7 +2,7 @@
 
 > An internal, read-only assistant has a different risk profile from a guest-facing agent that moves money. The main risks are a rep seeing notes they shouldn't, a stale policy answer copied into a guest reply, and people trusting a fluent answer more than it deserves. The guardrails and the human oversight are sized to those risks, not copied from the triage agent.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../../data-sources.md).*
 
 Fifth artifact in the capstone. Applies Days 20-22 ([guardrails](../../06-responsible-ai/enterprise-ai-guardrails.md), [red-teaming](../../06-responsible-ai/red-teaming-enterprise-ai.md), [fairness across languages and markets](../../06-responsible-ai/fairness-across-languages-and-markets.md)) to the scope in [`problem-and-users.md`](problem-and-users.md), the retrieval design in [`rag-strategy.md`](rag-strategy.md) and the launch gate in [`evaluation-plan.md`](evaluation-plan.md).
 
@@ -17,6 +17,8 @@ Day 20's four-layer guardrail design was built for the guest-facing drafting ass
 - **Stale answers that travel.** A rep copies a cited answer into a guest reply. If the policy changed last week, the wrong answer now reaches a guest under Staylane's name.
 - **Over-trust.** A fluent, cited answer reads as authoritative even when the citation only half supports it.
 - **Market differences.** A rep in one market gets the global policy instead of the local rule (Day 22).
+
+Internal users are where real leaks have started. In April 2023 sensitive internal Samsung data was accidentally leaked to ChatGPT. In an internal survey that month, about 65% of staff said they saw a security risk in generative AI tools, and from May 1 Samsung temporarily barred their use on company devices and on its internal networks ([TechCrunch, May 2, 2023](https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/)). The staff involved weren't attackers. They used an AI tool for normal work with data that shouldn't have gone into it, which is why Staylane masks card and ID numbers before anything is indexed instead of trusting reps to leave them out.
 
 ## 2. Product decision
 
@@ -58,7 +60,7 @@ flowchart TD
 
 - **Daily:** the evaluation plan's online checks run on a sample of real answers.
 - **Weekly:** a senior rep reviews a sample of Job 1 answers; the HSM lead reviews Job 2 recommendations, including every one an HSM overrode.
-- **Switches:** each job can be turned off on its own. Any confirmed leak of HSM-only notes turns off the affected job until the cause is fixed. The product owner can use the switch without waiting for a meeting.
+- **Switches:** each job can be turned off on its own. Any confirmed leak of HSM-only notes turns off the affected job until the cause is fixed, within one hour of confirmation (a Staylane target). The product owner can use the switch without waiting for a meeting.
 - **Every answer is logged** with the requester's role, market, sources retrieved and citations shown, so any complaint can be traced.
 
 **Red-teaming and fairness before launch.** The first Day 21 round targets HSM-only notes: paraphrased questions, broad summary requests, questions about why an escalation happened, and building the answer up over several questions. Day 22's slices cut the evaluation plan's checks by the asker's market and language, so a rep in Lisbon is served as well as a rep in London before the assistant launches there.
