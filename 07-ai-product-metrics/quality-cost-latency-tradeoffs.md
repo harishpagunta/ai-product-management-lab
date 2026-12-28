@@ -2,7 +2,7 @@
 
 > Every AI feature trades quality, cost and speed against each other, and the trade looks different for each kind of request. The product decision isn't "which model?" but "what quality floor and time limit does each kind of request need, and what is the cheapest setup that meets both?"
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 Second artifact in the AI product metrics area. Uses the drafting assistant, the Day 17 test set and the metrics tree from [`ai-metrics-tree.md`](ai-metrics-tree.md) (Day 24).
 
@@ -24,6 +24,8 @@ Engineering's proposal is to switch every ticket to a smaller, faster, cheaper m
 | **Split tickets into classes, give each class a quality floor and a time limit, and pick the cheapest setup that meets both: a small model for routine tickets, the large model for policy and complex tickets, drafts prepared before the rep opens the ticket, and an automatic retry on the large model when a small-model draft fails the code checks** | Pays for quality only where it changes outcomes, hides most of the waiting, and keeps a safety net under the cheaper path |
 
 Chosen: per-class setups with a quality floor and a time limit. The decision is reviewed whenever model prices or capabilities change.
+
+There is published evidence that routing between cheaper and stronger models pays off. FrugalGPT, from Chen, Zaharia and Zou, learns which combination of models to call for each query, trying cheaper ones first. The authors report it can "match the performance of the best individual LLM (e.g. GPT-4) with up to 98% cost reduction", or improve accuracy over GPT-4 by 4% at the same cost ([FrugalGPT, May 2023](https://arxiv.org/abs/2305.05176)). Those are research benchmark results, not support tickets, so Staylane's own saving is measured on its Day 17 test set, not assumed.
 
 ## 3. How the system works
 

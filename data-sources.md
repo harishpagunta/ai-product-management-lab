@@ -55,6 +55,7 @@ Three rules:
 | Seven AI-text detectors misclassified 91 TOEFL essays by non-native English writers as AI-generated at an average false-positive rate of 61.22% (18 flagged by all seven, 89 by at least one), while being near-perfect on US eighth-grade essays | [Liang et al., "GPT detectors are biased against non-native English writers", 2023](https://arxiv.org/abs/2304.02819) | Day 22 |
 | After sensitive internal data was accidentally leaked to ChatGPT, Samsung temporarily barred generative AI on company devices and internal networks from May 1, 2023; about 65% of staff in an April internal survey saw a security risk | [TechCrunch, May 2, 2023](https://techcrunch.com/2023/05/02/samsung-bans-use-of-generative-ai-tools-like-chatgpt-after-april-internal-data-leak/) | Day 23 |
 | In a staggered rollout to 5,179 customer support agents, AI assistance raised issues resolved per hour by 14% on average and 34% for novice and low-skilled agents, with minimal impact on experienced ones, and improved customer sentiment and employee retention | [Brynjolfsson, Li and Raymond, "Generative AI at Work", NBER Working Paper 31161, 2023](https://www.nber.org/papers/w31161) | Day 24 |
+| FrugalGPT, an LLM cascade that learns which models to call per query, matched the best individual LLM (such as GPT-4) with up to 98% cost reduction, or improved accuracy over GPT-4 by 4% at the same cost | [Chen, Zaharia and Zou, "FrugalGPT", May 9, 2023](https://arxiv.org/abs/2305.05176) | Day 25 |
 
 ## How these numbers are used
 
