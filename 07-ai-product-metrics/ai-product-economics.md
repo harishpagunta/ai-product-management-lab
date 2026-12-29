@@ -2,7 +2,7 @@
 
 > "The AI does the work of hundreds of agents" makes a good headline and a poor business case. The honest version is unit economics: what it really costs to resolve one ticket with AI, including everything that isn't the model, against the value that an experiment has actually measured.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../data-sources.md).*
 
 Fourth artifact in the AI product metrics area. Builds on the metrics tree (Day 24), the per-class setups (Day 25) and the experiment design (Day 26).
 
@@ -10,7 +10,7 @@ Fourth artifact in the AI product metrics area. Builds on the metrics tree (Day 
 
 Staylane's CFO wants one answer before next year's budget: is the AI in support worth what it costs, and will it still be as volume grows?
 
-The first draft of the business case borrowed a famous framing. Klarna said its AI assistant handled two-thirds of its customer service chats in its first month, the work of about 700 full-time agents. The draft did the same arithmetic for Staylane. But the same public record has a second chapter: Klarna later said its push to cut costs with AI had gone too far and began bringing more human agents back (both in [data sources](../data-sources.md)). A business case that only counts headcount replaced can look great right up until quality forces a reversal.
+The first draft of the business case borrowed a famous framing. In February 2024 Klarna said its AI assistant handled 2.3 million conversations, two-thirds of its customer service chats, in its first month, the work of about 700 full-time agents, and estimated it would drive a $40 million profit improvement in 2024 ([Klarna, Feb 27, 2024](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/)). The draft did the same arithmetic for Staylane. But the same public record has a second chapter: in May 2025 Klarna said its push to cut costs with AI had gone too far and began bringing more human agents back into customer service ([Bloomberg, May 8, 2025](https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service)). Klarna's $40 million was its own estimate, not an audited result. A business case that only counts headcount replaced can look great right up until quality forces a reversal.
 
 The draft also counted only the model bill. It left out evaluation and labelling, red-team rounds, the human review queue, credits the triage agent gives away, and the engineers who keep it all running.
 
@@ -22,7 +22,7 @@ The draft also counted only the model bill. It left out evaluation and labelling
 | Track the model bill only | Precise but misleading: at Staylane's scale, most of the cost isn't the model |
 | **Unit economics per resolved ticket: the full cost stack against value measured by experiment, a break-even volume, a range for the key assumptions, and a human path budgeted as part of the product** | Shows what really drives cost and value, holds up when a CFO asks "what if you're wrong?", and doesn't save money by quietly cutting quality |
 
-Chosen: unit economics per resolved ticket. Booking Holdings' published framing points the same way: it reported customer service cost per booking falling while bookings grew (see [data sources](../data-sources.md)), a per-unit measure rather than a headcount claim.
+Chosen: unit economics per resolved ticket. Booking Holdings' published framing points the same way. Its CFO, Ewout Steenbergen, said customer service cost per booking dropped 10% year over year while it handled 10% more bookings, which PYMNTS credited to generative AI ([PYMNTS, Feb 18, 2026](https://www.pymnts.com/earnings/2026/ai-cuts-booking-holdings-customer-service-costs-10-as-volumes-rise/)). That is a per-unit measure, not a headcount claim.
 
 ## 3. How the system works
 
@@ -47,7 +47,7 @@ Chosen: unit economics per resolved ticket. Booking Holdings' published framing 
 | More consistent answers (fewer goodwill credits to fix contradictions) | Only once the audit sample shows it |
 | Guests who stay because support was faster | No: real, but not measured; shown as upside only |
 
-**A worked example** (every figure is a Staylane estimate).
+**A worked example** (every figure is a Staylane estimate except the wage anchor). The rep cost of $0.40 a minute is anchored to a public number: the US median wage for customer service representatives was $21.53 an hour in May 2025 ([US Bureau of Labor Statistics](https://www.bls.gov/ooh/office-and-administrative-support/customer-service-representatives.htm)), about $0.36 a minute. The extra four cents is a Staylane allowance for benefits and overhead. Staylane's reps work in many countries, so a real case would use each hub's own wage.
 
 | Line | Value |
 |---|---|
@@ -55,7 +55,7 @@ Chosen: unit economics per resolved ticket. Booking Holdings' published framing 
 | Per-ticket AI cost (calls, checks, credits beyond human baseline, review) | $0.06 |
 | Fixed monthly cost (evaluation, safety, team, tooling) | $60,000, or $0.15 per ticket |
 | Full cost per ticket | $0.21 |
-| Measured rep time saved | 1.5 minutes at $0.40 per minute = $0.60 |
+| Measured rep time saved | 1.5 minutes (Staylane estimate until the Day 26 experiment reports) at $0.40 per minute = $0.60 |
 | Net value per ticket | $0.39 |
 | Break-even volume | $60,000 / ($0.60 - $0.06) = about 111,000 tickets per month |
 
