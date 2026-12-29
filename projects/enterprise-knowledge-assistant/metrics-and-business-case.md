@@ -2,7 +2,7 @@
 
 > The two V1 jobs earn their keep in different ways. Cited answers save support reps a little time on a very large number of questions; account summaries save Host Success Managers a lot of time on a small number of hosts, and their real value, keeping hosts from leaving, hasn't been measured yet. So each job gets its own metrics tree and its own business case, and they're added up only at the end.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../../data-sources.md).*
 
 Sixth artifact in the capstone. Applies Days 24-27 ([metrics tree](../../07-ai-product-metrics/ai-metrics-tree.md), [quality vs cost vs latency](../../07-ai-product-metrics/quality-cost-latency-tradeoffs.md), [experiments](../../07-ai-product-metrics/experimenting-with-ai-features.md), [economics](../../07-ai-product-metrics/ai-product-economics.md)) to the capstone. Replaces the placeholder metrics in [`problem-and-users.md`](problem-and-users.md), which said they'd be refined once evaluation design landed.
 
@@ -21,6 +21,8 @@ A single blended score would hide the most important fact about this product: Jo
 | **A tree and a business case per job, value counted only when measured, Job 2's retention value tracked as a named open question with its own measurement plan, and a combined view only for the funding decision** | Each job is judged on its own economics, Job 1 isn't held back by Job 2's open question, and Job 2 isn't killed for lacking a number nobody has measured yet |
 
 Chosen: per-job trees and business cases.
+
+The closest public benchmark for Job 1 is Booking Holdings, whose CFO said customer service cost per booking fell 10% year over year while bookings grew 10%, credited to generative AI ([PYMNTS, Feb 18, 2026](https://www.pymnts.com/earnings/2026/ai-cuts-booking-holdings-customer-service-costs-10-as-volumes-rise/)). It's a reminder that the honest result is a cost per unit that falls as volume grows, not a headline about jobs replaced.
 
 ## 3. How the system works
 
@@ -50,7 +52,7 @@ flowchart TD
 
 The Job 2 north star is about action, not time: a summary that saves twenty minutes but doesn't lead to a call with a host at risk hasn't done its job.
 
-**Business case, Job 1** (every figure is a Staylane estimate; minutes saved come from the Day 26 experiment once it reports).
+**Business case, Job 1** (every figure is a Staylane estimate; minutes saved come from the Day 26 experiment once it reports). The $0.40 rep minute is the same as Day 27's, anchored to the US median wage for customer service representatives of $21.53 an hour in May 2025, about $0.36 a minute ([US Bureau of Labor Statistics](https://www.bls.gov/ooh/office-and-administrative-support/customer-service-representatives.htm)), plus a Staylane allowance for overhead.
 
 | Line | Value |
 |---|---|
@@ -68,7 +70,7 @@ The Job 2 north star is about action, not time: a summary that saves twenty minu
 | Account summaries per month | 2,000 |
 | Cost per summary (three sources, larger model) | $0.20 |
 | Fixed monthly cost | $15,000 |
-| HSM time saved per summary | 20 minutes at $0.60 = $12 |
+| HSM time saved per summary | 20 minutes at $0.60 (a Staylane estimate for a more senior role than a support rep; no public wage figure is used) = $12 |
 | Net value per month, time saved only | 2,000 × ($12 - $0.20) - $15,000 = about $8,600 |
 | Break-even volume | about 1,270 summaries per month |
 
