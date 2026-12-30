@@ -2,7 +2,7 @@
 
 > A launch is a series of small, reversible steps, each with a rule for going forward and a rule for going back. The knowledge assistant goes out one job, one team and one market at a time, with reps trained on when not to trust it, their old tools still in place, and a named person who can switch each job off.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../../data-sources.md).*
 
 Seventh artifact in the capstone. Pulls together the [evaluation plan](evaluation-plan.md)'s launch gate, the [guardrails and oversight](guardrails-and-oversight.md), the [Day 26 experiment](../../07-ai-product-metrics/experimenting-with-ai-features.md) and the [metrics and business case](metrics-and-business-case.md) into one rollout.
 
@@ -12,7 +12,7 @@ Every piece of the launch exists in a different document: the launch gate in the
 
 There's also pressure to move fast. Support leads have seen the pilot and want it for everyone before the holiday peak. Host Success wants Job 2 now, not after a two-quarter measurement. Both requests are reasonable, and both would undo the safeguards the earlier documents set up.
 
-The public record has a warning about rushing the human side. Klarna reported its AI assistant handling two-thirds of customer service chats in its first month, then later said its push to cut costs with AI had gone too far and started bringing human agents back (see [data sources](../../data-sources.md)). Staylane's assistant is internal and supports reps rather than replacing them, but the lesson carries over: keep the human path working while trust is being earned.
+The public record has a warning about rushing the human side. Klarna reported its AI assistant handling two-thirds of customer service chats in its first month ([Klarna, Feb 27, 2024](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/)), then in May 2025 said its push to cut costs with AI had gone too far and started bringing human agents back ([Bloomberg, May 8, 2025](https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service)). Staylane's assistant is internal and supports reps rather than replacing them, but the lesson carries over: keep the human path working while trust is being earned.
 
 ## 2. Product decision
 
@@ -23,6 +23,8 @@ The public record has a warning about rushing the human side. Klarna reported it
 | **Phased rollout by job, team and market, each phase with entry and exit rules and a way back, reps trained before their wave, old tools kept during rollout, and a fixed operating rhythm after launch** | Each step is small and reversible, measurement stays clean, and everyone knows when the next step happens and what would stop it |
 
 Chosen: the phased rollout.
+
+A real phased test that ended in a stop shows why the "goes back when" column matters. McDonald's ran a two-year test of AI voice ordering at drive-thrus with IBM at more than 100 restaurants. In June 2024 it ended the partnership and said the systems would come out by the end of the next month, while saying it still saw an opportunity in voice ordering and would decide on a future solution by the end of the year ([Fortune, Jun 17, 2024](https://fortune.com/2024/06/17/mcdonalds-ai-order-taking-drive-thru-ends/)). Ending a test is a normal outcome of a well-run rollout, not a failure, as long as the rule for stopping was set before it started.
 
 ## 3. How the system works
 
@@ -38,7 +40,7 @@ flowchart LR
 
 | Phase | Enters when | Exits when | Goes back when |
 |---|---|---|---|
-| 1. Job 1, team waves | Launch gate passed; first red-team round has no open S1 finding; reps in wave 1 trained | All twelve teams on; Day 26 results in; no stop rule triggered | Any HSM-note leak; a guardrail worse than its agreed limit |
+| 1. Job 1, team waves | Launch gate passed; first red-team round has no open S1 finding; reps in wave 1 trained | All twelve teams (a Staylane estimate) on; Day 26 results in; no stop rule triggered | Any HSM-note leak; a guardrail worse than its agreed limit |
 | 2. Job 1, more markets | A market's language and policy slice clears Day 22's bar | Markets covering most ticket volume are live | That market's slice falls past the gap limit |
 | 3. Job 2 pilot | Job 2 checks at target; HSM lead agrees the recommendation set | Two quarters of retention data | Any leak; HSM override rate above its limit |
 | 4. Funding decision | Business case rerun with measured values | Decision recorded with the reason | Not applicable |
@@ -58,7 +60,7 @@ The waves in Phase 1 avoid the busiest holiday week. A wave that would land in i
 | Feedback button routes to a triaged queue | Product |
 | Old help center and wiki stay available | Support Ops |
 
-**Training reps on when not to trust it.** A 30-minute session before each wave covers three things: how to read a citation and check it opens the right version, which questions the assistant isn't for (contracts, payouts, Trust & Safety cases, anything outside V1 scope), and what "I couldn't find this" means (use the old tools, don't rephrase until it guesses). Training reps to use the tool well matters as much as the tool.
+**Training reps on when not to trust it.** A 30-minute session (a Staylane estimate) before each wave covers three things: how to read a citation and check it opens the right version, which questions the assistant isn't for (contracts, payouts, Trust & Safety cases, anything outside V1 scope), and what "I couldn't find this" means (use the old tools, don't rephrase until it guesses). Training reps to use the tool well matters as much as the tool.
 
 **Keeping the old path.** The help center, wiki and resolved-ticket search stay available throughout the rollout. Reps can always answer without the assistant, and the switch per job is safe to use because turning a job off leaves reps exactly where they were before.
 
