@@ -2,7 +2,7 @@
 
 > Thirty days produced eight capstone documents, but the real output is a short list of decisions, each with a reason and a condition that would reverse it. This retrospective writes that list down, says what changed along the way, what I'd do differently, and what comes next.
 
-*Scenario: Staylane, a fictional travel stays marketplace. Illustrative, not based on any employer's data. Public data: [data sources](../../data-sources.md).*
+*Scenario: Staylane, a fictional global marketplace where guests book short-term stays from hosts. Illustrative, not based on any employer's data; real public figures are cited in [data sources](../../data-sources.md).*
 
 Eighth and last artifact in the capstone, and Day 30 of the lab.
 
@@ -21,6 +21,8 @@ A retrospective that just lists the documents adds nothing. The useful version a
 | **A decision log (decision, day, reason, what would reverse it), what changed during the capstone, the patterns that held across all thirty days, what I'd do differently, and the next steps with their first measurable experiment** | Makes every decision traceable and reversible, and turns lessons into concrete changes for the next project |
 
 Chosen: the decision log with lessons attached.
+
+The model for this is a public post-mortem. After OpenAI rolled back a GPT-4o update in April 2025 for being sycophantic, it published what it had missed. Its offline evals "weren't broad or deep enough to catch sycophantic behavior", A/B tests looked positive, and it chose to launch despite expert testers saying the model "felt" slightly off, which it later called "the wrong call". It then listed concrete process changes, including sycophancy evals, an opt-in alpha phase, and blocking launches on qualitative signals even when the metrics look good ([OpenAI, Expanding on what we missed with sycophancy, May 2025](https://openai.com/index/expanding-on-sycophancy/)). The useful parts are the ones this page copies: name the decision that was wrong, say why it seemed right at the time, and change the process, not just the product.
 
 ## 3. How the system works
 
@@ -52,13 +54,14 @@ Chosen: the decision log with lessons attached.
 - **Write the evaluation plan in week one, not week three.** The checks that define "good" should have shaped the RAG and workflow design, not been written after them.
 - **Draft the metrics tree at scoping.** Problem-and-users.md left metrics "to be refined"; a rough tree on Day 5 would have made later trade-offs easier to judge.
 - **Pick the running example first and keep it.** The lab switched to the Staylane scenario partway through, and every earlier artifact had to be updated.
+- **Ground it in public data from the start.** The first drafts used Staylane numbers throughout. A later pass replaced them, wherever a public figure existed, with sourced ones, 37 published figures and 5 public datasets in all, and labelled the rest as estimates. Doing that from Day 1 would have tested each argument against reality sooner.
 - **Make more of it runnable earlier.** The promptfoo release gate for Day 16 made one framework concrete; more experiments like it, sooner, would test the frameworks against data rather than reasoning alone.
 
 **What comes next.**
 
 | Next step | First measurable experiment |
 |---|---|
-| Hands-on evaluation with public data | Run the Day 16 gate on a sample of the Bitext travel questions listed in data sources, and report pass rates by intent |
+| Hands-on evaluation with public data | Run the Day 16 gate on a sample of the Bitext travel questions (31,658 synthetic questions across 33 intents, listed in [data sources](../../data-sources.md)), and report pass rates by intent |
 | Job 2 retention measurement | Compare at-risk hosts acted on within five days versus later, during the team rollout |
 | V2 candidate: Partnerships | A permission model for contracts tested with a leak-only red-team round before any AI sees the data |
 | V2 candidate: actions in Job 2 | One low-risk action (schedule a host call) behind the Day 14 approve pattern, evaluated with the Day 18 scenario suite |
@@ -74,7 +77,7 @@ flowchart LR
 ## 4. Risks and trade-offs
 
 - **Hindsight makes past decisions look tidier than they were.** The decision log records the reason given at the time, not the reason that sounds best now.
-- **Documents aren't a shipped product.** Every figure here is illustrative or estimated, and nothing has met real users. The next step is the hands-on experiment, not another framework.
+- **Documents aren't a shipped product.** The outside figures across the lab are sourced in [data sources](../../data-sources.md), but every Staylane figure, from ticket volumes to minutes saved, is an estimate, and nothing here has met real users. The next step is the hands-on experiment, not another framework.
 - **A neat log can stop being updated.** If decisions change and the log doesn't, it becomes misleading. Each reversal trigger has an owner who updates the row when it fires.
 
 ## 5. How I would measure success
